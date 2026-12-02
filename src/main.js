@@ -1,8 +1,11 @@
-import { createBrowserRouter} from "./package/router/router.js"
-import { LandingPage } from "./pages/Landing/Landing.js"
+import { createBrowserRouter, useNavigation } from "./package/router/router.js";
+import LoginPage from "./pages/auth/login/LoginPage.js";
 
-createBrowserRouter(
-    [
-        {path:"/" , element: LandingPage}
-    ]
-)
+const navigation = useNavigation();
+
+navigation("/auth/login");
+
+createBrowserRouter([
+  { path: "/auth/login", element: () => LoginPage()},
+  {path:"/" , element: LandingPage}
+])
