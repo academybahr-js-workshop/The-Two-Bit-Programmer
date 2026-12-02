@@ -1,0 +1,25 @@
+.base-slider{
+    position: relative;
+}
+
+.slider-btn{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.slider-btn-next {
+    left: 16px;
+}
+
+.slider-btn-prev {
+    right: 16px;
+}
