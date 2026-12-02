@@ -1,0 +1,57 @@
+.auth-layout {
+  width: 100%;
+  min-height: 100vh;
+  background: #f6f6f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-sizing: border-box;
+}
+.auth-layout-card {
+  width: 1080px;
+  min-height: 604px;
+  background: #fff;
+  border-radius: 45px;
+  display: flex;
+  overflow: hidden;
+}
+.auth-layout-image {
+  width: 48.5%;
+  min-height: 390px;
+  background-image: url("../../assets/images/auth/auth-wallpaper.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.auth-pages-form-controller {
+  width: 51.5%;
+  padding: 55px 30px 35px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.auth-pages-logo-control {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-pages-title-control {
+  display: none;
+}
+
+.auth-layout-form-control {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-layout-bottom-item-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
