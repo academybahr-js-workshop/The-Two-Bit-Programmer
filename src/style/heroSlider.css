@@ -1,0 +1,30 @@
+.hero{
+    margin-top: 22px;
+}
+
+.hero .base-slider{
+    width: 90%;
+    margin: 0 auto;
+}
+
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero  .slider-btn{
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    font-size: 0;
+}
+
+.hero .slider-btn-next {
+    left: 20px;
+}
+
+.hero .slider-btn-prev {
+    right: 20px;
+}
