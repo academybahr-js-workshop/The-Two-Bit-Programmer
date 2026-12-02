@@ -1,0 +1,52 @@
+.category > *{
+    width: 90%;
+    margin-inline: auto;
+}
+
+.category-list{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 27px;
+}
+
+.category-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 110px;
+}
+
+.category-circle{
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.category-circle:hover > .category-img{
+    width: 90%;
+}
+
+.category-img{
+    width: 70%;
+    transition: 0.5s;
+}
+
+.category-name {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.category-count {
+    margin-top: 2px;
+    font-size: 11px;
+    color: #777;
+    white-space: nowrap;
+}
