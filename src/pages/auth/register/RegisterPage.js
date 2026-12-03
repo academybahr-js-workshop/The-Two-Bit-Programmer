@@ -8,7 +8,7 @@ const RegisterPage = () => {
   const inputData = [
     {
       label: "ایمیل یا شماره تماس",
-      type: "email",
+      type: "text",
       name: "email",
       placeholder: "متن",
       errorData: {
@@ -22,7 +22,7 @@ const RegisterPage = () => {
       label: "رمز عبور",
       type: "password",
       name: "password1",
-      placeholder: "********",
+      placeholder: "رمز عبور",
       errorData: {
           message: "لطفاً رمز عبور را وارد کنید",
           regex: ""
@@ -34,7 +34,7 @@ const RegisterPage = () => {
       label: "تایید رمز عبور",
       type: "password",
       name: "password2",
-      placeholder: "********",
+      placeholder: "رمز عبور",
       errorData: {
           message: "لطفاً رمز عبور را وارد کنید",
           regex: ""

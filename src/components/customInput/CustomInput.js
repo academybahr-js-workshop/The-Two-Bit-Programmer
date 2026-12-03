@@ -19,7 +19,7 @@ export const CustomInput = ({containerWidth, type, placeholder, onInput, value, 
   }
 
   return (html`
-    <div class="custom-input style="width:${containerWidth}">
+    <div class="custom-input" style="width:${containerWidth}">
       
       <input 
         type="${type == "password" ? inputPasswordType : type}" 
