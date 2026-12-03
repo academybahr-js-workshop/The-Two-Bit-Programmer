@@ -1,6 +1,7 @@
 import { html } from "../../package/events/index.js"
 import { useNavigation} from "../../package/router/router.js"
 import { menuItems } from "../../data/menu.js"
+import { Logo } from "../index.js"
 
 
 
@@ -34,11 +35,13 @@ export const Header = () => {
             <div class="header-top">
 
                 <div class="container header-top-inner">
-                
-                    <button class="logo" onclick=${() => navigation("/")}>
-                        <img src="./src/assets/icons/logo.svg" alt="logo">
-                        <span>نام برند</span>
-                    </button>
+
+                    ${Logo({
+                        onClick: () => {navigation("/")},
+                        text: "نام برند",
+                        textColor: "white",
+                        iconColor: "white"
+                    })}
 
                     <div class="search-box">
                         <input type="text" placeholder="جستجوی محصول مورد نظر ...">

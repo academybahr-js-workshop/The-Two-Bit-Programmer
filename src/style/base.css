@@ -3,10 +3,23 @@
     margin: 0;
     padding: 0;
 }
-
+@font-face {
+  font-family: "IranSans";
+  src: url("../assets/fonts/Iran-Sans\ 100.woff2");
+  font-weight: 100;
+}
+@font-face {
+  font-family: "IranSans";
+  src: url("../assets/fonts/Iran-Sans\ 300.woff2");
+  font-weight: 300;
+}
+@font-face {
+  font-family: "IranSans";
+  src: url("../assets/fonts/Iran-Sans\ 500.woff2");
+  font-weight: 500;
+}
 body{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    padding-top: 136px;
+    font-family: "IranSans";
     background:#f5f5f5;
 }
 
@@ -20,5 +33,6 @@ img {
     margin: 0 auto;
     padding: 0 16px;
 }
-
-
+main {
+    margin-top: 140px;
+}
