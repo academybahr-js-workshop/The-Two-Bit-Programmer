@@ -44,6 +44,10 @@ const RegisterPage = () => {
     }
   ];
 
+  const submitHandler = (formData) => {
+    console.log("formData =>", formData);
+  }
+
   return(`
     <div class="register-page">
       ${AuthLayout({
@@ -53,7 +57,8 @@ const RegisterPage = () => {
         formChildren: Formik({
           inputData: inputData,
           buttonText: "ثبت نام",
-          className: ""
+          className: "",
+          onSubmit: (formData) => {submitHandler(formData)},
         }),
       })}
     </div> 
