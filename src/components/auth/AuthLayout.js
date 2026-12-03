@@ -1,5 +1,5 @@
 import { useNavigation } from "../../package/router/router.js"
-import { Logo } from "../index.js"
+import { Logo } from "../logo/Logo.js"
 
 export const AuthLayout = ({title, subTitle}) => {
   const navigation = useNavigation()
@@ -9,7 +9,12 @@ export const AuthLayout = ({title, subTitle}) => {
       <div class="auth-layout-card">
       <div class="auth-pages-form-controller">
         <div class="auth-pages-logo-control">
-          ${Logo({onClick: () => {navigation("/")}})}
+          ${Logo({
+            text: "هایپر مارکت",
+            onClick: () => {navigation("/")},
+            textColor: "#047857",
+            iconColor: "green",
+          })}
         </div>
         <div class="auth-pages-title-control">
           <h3 class="auth-pages-title">${title}</h3>
