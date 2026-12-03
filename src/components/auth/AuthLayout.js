@@ -1,10 +1,11 @@
+import { html } from "../../package/events/index.js";
 import { useNavigation } from "../../package/router/router.js"
-import { Logo } from "../logo/Logo.js"
+import { Logo } from "../index.js"
 
-export const AuthLayout = ({title, subTitle}) => {
-  const navigation = useNavigation()
+export const AuthLayout = ({leftText="", rightText="", leftTextOnClick}) => {
+  const navigation = useNavigation();
 
-  return (`
+  return (html`
     <div class="auth-layout">
       <div class="auth-layout-card">
       <div class="auth-pages-form-controller">
@@ -16,30 +17,17 @@ export const AuthLayout = ({title, subTitle}) => {
             iconColor: "green",
           })}
         </div>
-        <div class="auth-pages-title-control">
-          <h3 class="auth-pages-title">${title}</h3>
-          <h6 class="auth-pages-subtitle">${subTitle}</h6>
+
+        <div class="auth-layout-form-control"></div>
+
+        <div class="auth-layout-bottom-item-control">
+          <span class="auth-layout-bottom-right-text">${rightText}</span>
+          <span class="auth-layout-bottom-left-text" onclick=${() => {leftTextOnClick()}}>${leftText}</span>
         </div>
+
       </div>
         <div class="auth-layout-image"></div>
       </div>
     </div>
   `)
 }
-
-{/* <div class="auth-layout">
-  <div class="auth-layout-box">
-    <div class="right-side">
-      ${Logo({onClick: () => {alert()}})}
-      <div class="auth-layout-form-controll">
-        <form class="formik">
-          <div class="field">
-            <label for="username">ایمیل یا شماره تلفن</label>
-            <input type="text" placeholder="متن">
-          </div>
-        </form>
-      </div>
-    </div>
-    <div class="left-side"></div>
-  </div>
-</div> */}

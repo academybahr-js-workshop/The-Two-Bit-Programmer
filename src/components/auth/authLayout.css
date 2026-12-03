@@ -39,19 +39,27 @@
   align-items: center;
   justify-content: center;
 }
-.auth-pages-title-control {
-  display: none;
-}
-
 .auth-layout-form-control {
   width: 100%;
   display: flex;
   justify-content: center;
 }
-
 .auth-layout-bottom-item-control {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 7px;
+}
+.auth-layout-bottom-right-text,
+.auth-layout-bottom-left-text {
+  font-size: 15px;
+}
+
+.auth-layout-bottom-right-text {
+  color: #525252;
+}
+
+.auth-layout-bottom-left-text {
+  color: #059669;
+  cursor: pointer;
 }
