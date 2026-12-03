@@ -31,4 +31,7 @@
 .formik-error-message {
   font-size: 10px;
   color: red;
+  position: absolute;
+  bottom: -15px;
+  right: 5px;
 }
