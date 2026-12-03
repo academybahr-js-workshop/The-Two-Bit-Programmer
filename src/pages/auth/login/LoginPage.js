@@ -34,7 +34,7 @@ const LoginPage = () => {
   return (AuthLayout({
     rightText: "حساب کاربری ندارید ؟",
     leftText: "ایجاد حساب",
-    leftTextOnClick: () => {},
+    leftTextOnClick: () => {navigation("/auth/register")},
     formChildren: Formik({
       inputData: inputData,
       className: "",

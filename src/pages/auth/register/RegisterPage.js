@@ -1,6 +1,9 @@
 import { AuthLayout, Formik } from "../../../components/index.js"
+import { useNavigation } from "../../../package/router/router.js";
 
 const RegisterPage = () => {
+
+  const navigation = useNavigation();
 
   const inputData = [
     {
@@ -46,10 +49,11 @@ const RegisterPage = () => {
       ${AuthLayout({
         rightText: "حساب کاربری دارید ؟",
         leftText: "وارد شوید",
-        leftTextOnClick: () => {},
+        leftTextOnClick: () => {navigation("/auth/login")},
         formChildren: Formik({
           inputData: inputData,
-          buttonText: "ثبت نام"
+          buttonText: "ثبت نام",
+          className: ""
         }),
       })}
     </div> 
