@@ -7,9 +7,6 @@ export const discountProducts = [
 
     {id:"4" , name:"شیشه پاک کن لاوندر صورتی هوم لند" , image:"./src/assets/images/shishePakon.svg" , weight:500 , oldPrice:64900 , price:39589},
 
-    {id:"5" , name:"چیپس نمکی چاکلز" , image:"./src/assets/images/chipsChocels.svg" , weight:300 , oldPrice:150000 , price:50000},
+    {id:"5" , name:"چیپس نمکی چاکلز" , image:"./src/assets/images/shishePakon.svg" , weight:300 , oldPrice:150000 , price:50000},
 
-    {id:"6" , name:"چیپس نمکی چاکلز" , image:"./src/assets/images/chipsChocels.svg" , weight:300 , oldPrice:150000 , price:50000},
-
-    {id:"7" , name:"چیپس نمکی چاکلز" , image:"./src/assets/images/chipsChocels.svg" , weight:300 , oldPrice:150000 , price:50000},
 ]
