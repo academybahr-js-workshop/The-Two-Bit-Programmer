@@ -12,7 +12,7 @@ const LoginPage = () => {
       placeholder: "متن",
       errorData: {
           message: "لطفاً ایمیل یا شماره تماس را وارد کنید",
-          regex: ""
+          regex:  /^(?:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}|(?:\+98|0098|0)?9\d{9})$/,
       },
       leftIcon: ""
     },
@@ -22,12 +22,16 @@ const LoginPage = () => {
       name: "password",
       placeholder: "رمز عبور",
       errorData: {
-          message: "لطفاً رمز عبور را وارد کنید",
-          regex: ""
+          message: "رمز عبور باید حداقل ۸ کاراکتر و شامل حروف بزرگ و کوچک، عدد و نماد خاص باشد.",
+          regex: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%^&*])[A-Za-z\d@#$!%^&*]{8,}$/,
       },
       leftIcon: "./src/assets/icons/lock-password.svg"
     }
   ];
+
+  const submitHandler = (formData) => {
+    console.log("formData =>", formData);
+  }
 
   return (AuthLayout({
     rightText: "حساب کاربری ندارید ؟",
@@ -36,7 +40,8 @@ const LoginPage = () => {
     formChildren: Formik({
       inputData: inputData,
       className: "",
-      buttonText: "ورود به حساب کاربری"
+      buttonText: "ورود به حساب کاربری",
+      onSubmit: (formData) => {submitHandler(formData)}
     })
   }))
 }
