@@ -1,4 +1,4 @@
-import { AuthLayout } from "../../../components/index.js";
+import { AuthLayout, CustomInput, Formik } from "../../../components/index.js";
 import { useNavigation } from "../../../package/router/router.js";
 
 const LoginPage = () => {
@@ -6,7 +6,7 @@ const LoginPage = () => {
 
   const inputData = [
     {
-      label: "",
+      label: "ایمیل یا شماره تماس",
       type: "text",
       name: "email",
       placeholder: "متن",
@@ -26,7 +26,7 @@ const LoginPage = () => {
           message: "لطفاً رمز عبور را وارد کنید",
           regex: ""
       },
-      leftIcon: "",
+      leftIcon: "./src/assets/icons/lock-password.svg",
       rightIcon: ""
     }
   ];
@@ -34,7 +34,12 @@ const LoginPage = () => {
   return (AuthLayout({
     rightText: "حساب کاربری ندارید ؟",
     leftText: "ایجاد حساب",
-    leftTextOnClick: () => {}
+    leftTextOnClick: () => {},
+    formChildren: Formik({
+      inputData: inputData,
+      className: "",
+      buttonText: "ورود به حساب کاربری"
+    })
   }))
 }
 

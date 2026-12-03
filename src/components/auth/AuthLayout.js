@@ -2,7 +2,7 @@ import { html } from "../../package/events/index.js";
 import { useNavigation } from "../../package/router/router.js"
 import { Logo } from "../index.js"
 
-export const AuthLayout = ({leftText="", rightText="", leftTextOnClick}) => {
+export const AuthLayout = ({formChildren, leftText="", rightText="", leftTextOnClick}) => {
   const navigation = useNavigation();
 
   return (html`
@@ -18,7 +18,7 @@ export const AuthLayout = ({leftText="", rightText="", leftTextOnClick}) => {
           })}
         </div>
 
-        <div class="auth-layout-form-control"></div>
+        <div class="auth-layout-form-control">${formChildren}</div>
 
         <div class="auth-layout-bottom-item-control">
           <span class="auth-layout-bottom-right-text">${rightText}</span>

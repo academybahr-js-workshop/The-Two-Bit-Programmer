@@ -26,7 +26,7 @@
 }
 .auth-pages-form-controller {
   width: 51.5%;
-  padding: 55px 30px 35px;
+  padding: 55px 45px 55px 10px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -40,9 +40,10 @@
   justify-content: center;
 }
 .auth-layout-form-control {
-  width: 100%;
+  width: 93%;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 .auth-layout-bottom-item-control {
   display: flex;

@@ -1,0 +1,36 @@
+.custom-input {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  border-radius: 18px;
+  padding: 0px 10px 2px 30px;
+  box-sizing: border-box;
+}
+
+.custom-input > input {
+  width: 100%;
+  padding: 0px 4px;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.custom-input > input::placeholder {
+  color: #1E1E1E;
+  font-size: 15px;
+  opacity: 1;
+}
+
+.input-left-icon {
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  left: 8px;
+  top: 10px;
+}
