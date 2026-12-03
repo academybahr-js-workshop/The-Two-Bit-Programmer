@@ -7,7 +7,7 @@ const LoginPage = () => {
   const inputData = [
     {
       label: "ایمیل یا شماره تماس",
-      type: "text",
+      type: "email",
       name: "email",
       placeholder: "متن",
       errorData: {

@@ -3,11 +3,13 @@ import { Logo } from "./logo/Logo.js";
 import { Formik } from "./formik/Formik.js";
 import { CustomInput } from "./customInput/CustomInput.js";
 import { CustomBtn } from "./customBtn/CustomBtn.js";
+import { IconComp } from "./icon-comp/IconComp.js";
 
 export {
   AuthLayout,
   Logo,
   Formik,
   CustomInput,
-  CustomBtn
+  CustomBtn,
+  IconComp
 }
