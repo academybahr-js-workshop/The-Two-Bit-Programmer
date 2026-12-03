@@ -1,4 +1,4 @@
-import { AuthLayout } from "../../../component/auth/AuthLayout.js";
+import { AuthLayout } from "../../../components/auth/AuthLayout.js";
 import { useNavigation } from "../../../package/router/router.js";
 
 const LoginPage = () => {
