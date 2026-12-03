@@ -14,8 +14,7 @@ const LoginPage = () => {
           message: "لطفاً ایمیل یا شماره تماس را وارد کنید",
           regex: ""
       },
-      leftIcon: "",
-      rightIcon: ""
+      leftIcon: ""
     },
     {
       label: "",
@@ -26,8 +25,7 @@ const LoginPage = () => {
           message: "لطفاً رمز عبور را وارد کنید",
           regex: ""
       },
-      leftIcon: "./src/assets/icons/lock-password.svg",
-      rightIcon: ""
+      leftIcon: "./src/assets/icons/lock-password.svg"
     }
   ];
 
