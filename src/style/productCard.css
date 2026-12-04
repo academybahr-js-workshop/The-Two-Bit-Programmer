@@ -98,5 +98,14 @@
     white-space: nowrap;
 }
 
+.product-card-color {
+    position: absolute;
+    top: 200px;
+    right: 36px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
 
 
