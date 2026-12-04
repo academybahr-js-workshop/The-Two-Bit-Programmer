@@ -1,0 +1,8 @@
+.product-section{
+    padding-block: 30px;
+}
+
+.product-section > * {
+    width: 90%;
+    margin-inline: auto;
+}

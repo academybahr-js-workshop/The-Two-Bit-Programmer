@@ -1,0 +1,41 @@
+.discount{
+    width: 78%;
+    margin-top: 70px;
+
+}
+
+.discount-box{
+    background: rgba(239, 68, 68, 1);
+    padding: 30px 24px;
+    border-radius: 32px;
+}
+
+.discount-header{
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.discount .slider-btn{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    margin-top: 5px;
+}
+
+.discount .slider-btn-next {
+    top: 445px;
+    left: 480px;
+    
+}
+
+.discount .slider-btn-prev {
+    top: 445px;
+    right: 480px;
+}
