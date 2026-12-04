@@ -27,5 +27,4 @@ export const createDataBase = () => {
   if (!getDataBase) {
     localStorage.setItem("hyperMarketInitialdataBase", JSON.stringify(store));
   }
-  console.log("getDataBase => ", getDataBase);
 };

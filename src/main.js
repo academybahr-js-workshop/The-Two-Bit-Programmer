@@ -6,8 +6,8 @@ import { createDataBase } from "./services/store.js";
 
 const navigation = useNavigation();
 
-// navigation("/auth/login");
-navigation("/auth/register");
+navigation("/auth/login");
+// navigation("/auth/register");
 // navigation("/");
 
 createDataBase();

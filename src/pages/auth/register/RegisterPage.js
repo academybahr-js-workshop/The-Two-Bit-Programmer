@@ -1,15 +1,22 @@
 import { AuthLayout, Formik } from "../../../components/index.js"
 import { useNavigation } from "../../../package/router/router.js";
+import { http } from "../../../services/interceptor/index.js";
 
 const RegisterPage = () => {
 
   const navigation = useNavigation();
 
+  const submitHandler = (formData) => {
+    console.log("formData =>", formData);
+
+    const userList = http.post("/users");
+  }
+
   const inputData = [
     {
       label: "ایمیل یا شماره تماس",
       type: "text",
-      name: "email",
+      name: "emailOrNumber",
       placeholder: "متن",
       errorData: {
           message: "لطفاً ایمیل یا شماره تماس را وارد کنید",
@@ -43,10 +50,6 @@ const RegisterPage = () => {
       rightIcon: ""
     }
   ];
-
-  const submitHandler = (formData) => {
-    console.log("formData =>", formData);
-  }
 
   return(`
     <div class="register-page">

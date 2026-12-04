@@ -1,14 +1,22 @@
 import { AuthLayout, CustomInput, Formik } from "../../../components/index.js";
 import { useNavigation } from "../../../package/router/router.js";
+import { http } from "../../../services/interceptor/index.js";
 
 const LoginPage = () => {
+
   const navigation = useNavigation();
+
+  const submitHandler = (formData) => {
+    console.log("formData =>", formData);
+
+    const userList = http.get("/users");
+  }
 
   const inputData = [
     {
       label: "ایمیل یا شماره تماس",
       type: "text",
-      name: "email",
+      name: "emailOrNumber",
       placeholder: "متن",
       errorData: {
           message: "لطفاً ایمیل یا شماره تماس را وارد کنید",
@@ -28,10 +36,6 @@ const LoginPage = () => {
       leftIcon: "./src/assets/icons/lock-password.svg"
     }
   ];
-
-  const submitHandler = (formData) => {
-    console.log("formData =>", formData);
-  }
 
   return (AuthLayout({
     rightText: "حساب کاربری ندارید ؟",
