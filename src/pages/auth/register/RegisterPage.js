@@ -1,15 +1,24 @@
 import { AuthLayout, Formik } from "../../../components/index.js"
 import { useNavigation } from "../../../package/router/router.js";
-import { http } from "../../../services/interceptor/index.js";
+import { registerApiHandler } from "../../../services/api/auth.api.js";
+import { toast } from "../../../package/toast/toast.js";
 
 const RegisterPage = () => {
 
   const navigation = useNavigation();
+  const {error} = toast();
 
   const submitHandler = (formData) => {
     console.log("formData =>", formData);
 
-    const userList = http.post("/users");
+    const {confirmPassword, ...userData} = formData;
+
+    if (userData.password != confirmPassword) {
+      error("رمز عبور و تایید آن یکسان نیستند🙅");
+      return;
+    }
+
+    registerApiHandler(userData);
   }
 
   const inputData = [
@@ -28,7 +37,7 @@ const RegisterPage = () => {
     {
       label: "رمز عبور",
       type: "password",
-      name: "password1",
+      name: "password",
       placeholder: "رمز عبور",
       errorData: {
           message: "رمز عبور باید حداقل ۸ کاراکتر و شامل حروف بزرگ و کوچک، عدد و نماد خاص باشد.",
@@ -40,7 +49,7 @@ const RegisterPage = () => {
     {
       label: "تایید رمز عبور",
       type: "password",
-      name: "password2",
+      name: "confirmPassword",
       placeholder: "رمز عبور",
       errorData: {
           message: "رمز عبور باید حداقل ۸ کاراکتر و شامل حروف بزرگ و کوچک، عدد و نماد خاص باشد.",

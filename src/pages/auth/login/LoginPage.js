@@ -1,6 +1,6 @@
 import { AuthLayout, CustomInput, Formik } from "../../../components/index.js";
 import { useNavigation } from "../../../package/router/router.js";
-import { http } from "../../../services/interceptor/index.js";
+import { loginApiHandler } from "../../../services/api/auth.api.js";
 
 const LoginPage = () => {
 
@@ -9,7 +9,7 @@ const LoginPage = () => {
   const submitHandler = (formData) => {
     console.log("formData =>", formData);
 
-    const userList = http.get("/users");
+    loginApiHandler(formData);
   }
 
   const inputData = [

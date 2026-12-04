@@ -34,7 +34,7 @@ export const http = {
     return source;
   },
 
-  post: (endPoint) => {
+  post: (endPoint, data) => {
     let splitedEndPoint = splitedEndPointFn(endPoint)[0];
 
     const selectData = initialDataBase[splitedEndPoint];
