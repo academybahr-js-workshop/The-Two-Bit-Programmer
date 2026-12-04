@@ -5,6 +5,9 @@ import { DiscountSection } from "../../component/discountSection/discountSection
 import { snackProducts } from "../../data/snackproducts.js"
 import { drinkProducts } from "../../data/drinkProducts.js"
 
+import { DoubleBanner } from "../../components/doubleBanners/doubleBanners.js"
+import { BeautySection } from "../../components/beautySection/beautySection.js"
+
 import { ProductSection } from "../../components/productsection/productSection.js"
 
 
@@ -31,6 +34,9 @@ export const LandingPage = () => {
             sliderName : "drink",
             products : drinkProducts
         })}
+
+        ${DoubleBanner()}
+        ${BeautySection()}
         
     `)
 }

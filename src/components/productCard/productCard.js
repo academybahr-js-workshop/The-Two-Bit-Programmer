@@ -1,4 +1,4 @@
-export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice,price , description}) => {
+export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice,price , color , description}) => {
 
     const discountRate = oldPrice ? Math.round((1 -price / oldPrice) * 100) : 0
 
@@ -9,6 +9,8 @@ export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice,price ,
             ${oldPrice ? `<span class="product-card-badge"> ${discountRate.toLocaleString("fa-IR")} ٪ </span>` : ""}
 
             <img class="product-card-img" src="${image}" alt="${name}">
+
+            ${color ? `<span class="product-card-color" style="background: ${color};"></span>` : ""}
 
             <span class="product-card-name">${name}</span>
 
