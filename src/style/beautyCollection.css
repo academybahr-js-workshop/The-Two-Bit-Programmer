@@ -1,0 +1,81 @@
+.beautyCollection{
+    padding-block: 30px;
+}
+
+.beautyCollection-box{
+    width: 90%;
+    margin-inline: auto;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    border-radius: 32px;
+    background:rgba(254, 226, 226, 1);
+}
+
+.beautyCollection-content{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.beautyCollection-title{
+    font-size:  26px;
+    font-weight: 700;
+    line-height: auto;
+    color: rgba(239, 68, 68, 1);
+}
+
+.beautyCollection-text{
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(82, 82, 82, 1);
+    line-height: auto;
+}
+
+.beautyCollection-btn{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 167px;
+    height: 49px;
+    padding: 16px 12px;
+    border: 1px solid #1e1e1e;
+    border-radius: 16px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.beautyCollection-btn span{
+    color:rgba(30, 30, 30, 1);
+    font-size: 16px;
+    font-weight: 400;
+    text-indent: 20px;
+}
+
+
+.beautyCollection-gallery{
+    
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.beautyCollection-gallery-top{
+    display: flex;
+    gap: 15px;
+}
+
+.beautyCollection-img{
+    flex: 1;
+    min-width: 0;
+    border-radius: 20px;
+
+}
+
+.beautyCollection-img-down{
+    width: 100%;
+    border-radius: 20px;
+}
+
+
