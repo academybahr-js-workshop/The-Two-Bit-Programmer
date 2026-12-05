@@ -8,7 +8,7 @@ const setStartHash = () => {
     const hashState = window.location.hash
 
     if (hashState == "") {
-        window.location.hash = "#/fa/"
+        window.location.hash = "#/en/"
     }
 }
 

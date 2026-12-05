@@ -1,0 +1,26 @@
+.double-banner{
+   padding-block: 30px;
+}
+
+.double-banner-list{
+    display: flex;
+    gap: 24px;
+    width: 90%;
+    margin-inline: auto;
+}
+
+.double-banner-item{
+    flex: 1;
+    border-radius: 32px;
+    border: none;
+    background: transparent;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.double-banner-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
