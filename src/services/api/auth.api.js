@@ -6,6 +6,8 @@ const {success, error} = toast();
 
 export const registerApiHandler = (data) => {
 
+  const {confirmPassword, ...userData} = data;
+
   const users = http.get("/users");
   const navigation = useNavigation();
 
@@ -14,10 +16,16 @@ export const registerApiHandler = (data) => {
   if (findUser) {
     error("کاربر با این شماره همراه یا ایمیل وجود دارد🙄");
     navigation("/auth/login");
-  } else {
-    http.post("/users", data);
+  } else if(
+    userData.emailOrNumber &&
+    userData.password &&
+    userData.password == confirmPassword
+  ) {
+    http.post("/users", userData);
     success("ثبت نام با موفقیت انجام شد✅")
     navigation("/")
+  } else {
+    error("لطفا فیلد ها را کامل وارد کنید🙄")
   }
 }
 

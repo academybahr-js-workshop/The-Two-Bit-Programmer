@@ -18,7 +18,7 @@ const RegisterPage = () => {
       return;
     }
 
-    registerApiHandler(userData);
+    registerApiHandler(formData);
   }
 
   const inputData = [
