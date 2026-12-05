@@ -4,6 +4,7 @@ import { RegisterPage } from "./pages/index.js";
 import { LandingPage } from "./pages/Landing/Landing.js";
 import { createDataBase } from "./services/store.js";
 
+const navigation = useNavigation();
 
 navigation("/auth/login");
 // navigation("/auth/register");
