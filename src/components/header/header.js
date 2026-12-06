@@ -3,6 +3,8 @@ import { useNavigation} from "../../package/router/router.js"
 import { menuItems } from "../../data/menu.js"
 import { Logo } from "../index.js"
 
+import { toggleTheme } from "../../package/theme/theme.js"
+
 
 
 
@@ -50,7 +52,7 @@ export const Header = () => {
 
                     <div class="header-actions">
 
-                        <button class="icon-btn  theme-btn"  title="دارک مود">
+                        <button class="icon-btn  theme-btn"  title="دارک مود"  onclick=${() => toggleTheme()}>
                             <img src="./src/assets/icons/darkMode.png" alt="">
                         </button>
 

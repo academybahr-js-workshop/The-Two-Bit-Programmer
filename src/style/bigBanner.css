@@ -16,3 +16,19 @@
     cursor: pointer;
 }
 
+@media (max-width: 768px){
+    .bigBanner{padding-block: 20px; }
+
+    .bigBanner-box{width: 90%;}
+    .bigBanner-img{ height: 240px;}
+}
+
+@media (max-width: 480px) {
+    .bigBanner-box{ width: 96%;}
+    .bigBanner-img{ height: 180px; }
+}
+
+@media (max-width: 360px) {
+    .bigBanner-box{width: 94%;}
+    .bigBanner-img{ height: 150px; }
+}

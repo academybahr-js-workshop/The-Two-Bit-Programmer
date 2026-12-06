@@ -21,10 +21,31 @@
     background: #fff;
     width: 193px;
     height: 104px;
-    box-shadow: 0 5px 5px #aaa;
     cursor: pointer;
 }
 
 .brand-img{
     height: 72px;
+}
+
+
+
+@media (max-width: 768px) {
+    .brand { padding-block: 20px; }
+    .brand > * { width: 94%; }
+    .brand-list { gap: 12px; margin-top: 18px; }
+    .brand-item { height: 84px; padding: 10px; border-radius: 16px; }
+    .brand-img { height: 56px; }
+}
+
+@media (max-width: 480px) {
+    .brand > * { width: 96%; }
+    .brand-list { overflow-x: auto; scrollbar-width: none; }
+    .brand-item { flex: 0 0 120px; height: 72px; padding: 8px; border-radius: 14px; }
+    .brand-img { height: 46px; }
+}
+
+@media (max-width: 360px) {
+    .brand-item { flex: 0 0 104px; height: 64px; }
+    .brand-img { height: 40px; }
 }
