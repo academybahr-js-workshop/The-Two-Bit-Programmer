@@ -1,7 +1,15 @@
 import { AuthLayout } from "./auth/AuthLayout.js";
 import { Logo } from "./logo/Logo.js";
+import { Formik } from "./formik/Formik.js";
+import { CustomInput } from "./customInput/CustomInput.js";
+import { CustomBtn } from "./customBtn/CustomBtn.js";
+import { IconComp } from "./icon-comp/IconComp.js";
 
 export {
   AuthLayout,
-  Logo
+  Logo,
+  Formik,
+  CustomInput,
+  CustomBtn,
+  IconComp
 }
