@@ -26,7 +26,7 @@
 }
 .auth-pages-form-controller {
   width: 51.5%;
-  padding: 55px 30px 35px;
+  padding: 55px 45px 55px 10px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -38,20 +38,115 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-left: 80px;
 }
-.auth-pages-title-control {
-  display: none;
-}
-
 .auth-layout-form-control {
-  width: 100%;
+  width: 93%;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
-
 .auth-layout-bottom-item-control {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 7px;
+}
+.auth-layout-bottom-right-text,
+.auth-layout-bottom-left-text {
+  font-size: 15px;
+}
+
+.auth-layout-bottom-right-text {
+  color: #525252;
+}
+
+.auth-layout-bottom-left-text {
+  color: #059669;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 1100px) {
+  .auth-layout-card {
+    width: 100%;
+    max-width: 1080px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .auth-layout-card {
+    border-radius: 32px;
+  }
+  .auth-pages-form-controller {
+    width: 55%;
+    padding: 40px 30px 40px 10px;
+  }
+  .auth-layout-image {
+    width: 45%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .auth-layout {
+    padding: 16px;
+    min-height: 100vh;
+  }
+  .auth-layout-card {
+  flex-direction: column-reverse;
+}
+.auth-layout-image {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+}
+  .auth-pages-form-controller {
+    width: 100%;
+    padding: 36px 24px;
+    gap: 22px;
+  }
+  .auth-layout-form-control {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .auth-layout {
+    padding: 12px;
+  }
+  .auth-layout-card {
+    border-radius: 24px;
+  }
+  .auth-pages-form-controller {
+    padding: 28px 18px;
+  }
+  .auth-pages-logo-control .logo-text {
+    font-size: 21px;
+  }
+  .auth-pages-logo-control .logo-image {
+    width: 30px;
+    height: 30px;
+  }
+  .auth-layout-bottom-item-control {
+    flex-wrap: wrap;
+  }
+  .auth-layout-bottom-right-text,
+  .auth-layout-bottom-left-text {
+    font-size: 14px;
+  }
+  .auth-pages-logo-control {
+    padding-left: 40px;
+  }
+}
+
+@media screen and (max-width: 315px) {
+  .auth-pages-logo-control .logo-text {
+    font-size: 13px;
+  }
+  .auth-pages-logo-control .logo-image {
+    width: 23px;
+    height: 23px;
+  }
+  .auth-pages-logo-control {
+    padding-left: 35px;
+  }
 }
