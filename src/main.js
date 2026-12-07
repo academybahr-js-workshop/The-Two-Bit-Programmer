@@ -6,7 +6,6 @@ import { createDataBase } from "./services/store.js";
 import { applySavedTheme } from "./package/theme/theme.js";
 
 const navigation = useNavigation()
-develop
 
 navigation("/auth/login");
 // navigation("/auth/register");
