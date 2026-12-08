@@ -40,7 +40,7 @@
 .product-card-name{
     display: block;
     min-height: 50px;
-    font-size: 16px;
+    font-size: 13px;
     color: rgba(30, 30, 30, 1);
     font-weight: 500;
 }
@@ -83,12 +83,16 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    position: relative;
 }
 
 .product-card-old-price{
     color: rgba(82, 82, 82, 1);
-    font-size: 12px;
+    font-size: 11px;
     white-space: nowrap;
+    text-decoration: line-through;
+    position: absolute;
+    top: -20px;
 }
 
 .product-card-price{
