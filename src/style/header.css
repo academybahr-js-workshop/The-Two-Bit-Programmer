@@ -95,8 +95,6 @@
     cursor: pointer;
 }
 
-/* header bottom */
-
 .header-bottom{
     height: 58px;
     background: #fff;
@@ -165,20 +163,131 @@
     width: 18px;
 }
 
+/* Hamburger Menu */
+
+.hamburger-btn {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 26px;
+    cursor: pointer;
+    color: #059669;
+}
 
 
+@media (max-width: 1000px){
+    .menu-btn {
+        font-size: 10px;
+    }
+    .location-btn {
+    width: 135px;
+    height: 35px;
+    font-size: 8px;
+    }
+}
 
-@media (max-width: 768px){
-    .header-top { height: 64px; }
-    .header-bottom { height: 50px; }
+@media (max-width: 862px){
+    .menu {
+        gap: 15px;
+    }
 
-    .header .logo { margin-right: 0; }
-    .header .logo-text { font-size: 15px; } 
-    .header .logo-image { width: 25px; height: 25px;}
+    .header .logo {
+        margin-right: 0;
+    }
 
-    .header-top-inner { gap: 12px; }
+    .header .logo-text {
+        font-size: 15px;
+        white-space: nowrap;
+    }
 
-    .header-top-inner > .search-box{
+    .header .logo-image {
+        width: 25px;
+        height: 25px;
+    }
+    .header-top-inner {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .header-bottom {
+        position: relative;
+        height: 50px;
+    }
+
+    .header-bottom-inner {
+        position: relative;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .hamburger-btn {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        max-height: 70vh;
+        overflow-y: auto;
+        background: #fff;
+        box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 10px 15px;
+        z-index: 101;
+
+        min-width: 0;
+        flex: 1;
+    }
+
+    .mobile-menu-open .menu {
+        display: flex;
+    }
+
+    .menu-item {
+        width: 100%;
+        border-bottom: 1px solid #eee;
+    }
+
+    .menu-btn {
+        width: 100%;
+        height: 45px;
+        justify-content: flex-start;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .location-btn {
+        margin-right: auto;
+        width: auto;
+        height: 30px;
+        margin-left: 0;
+        padding: 4px 10px;
+        font-size: 10px;
+        text-indent: 0;
+    }
+
+    .header-top {
+        height: 64px;
+    }
+
+    .header .logo-text {
+        font-size: 15px;
+    }
+
+    .header .logo-image {
+        width: 25px;
+        height: 25px;
+    }
+
+    .header-top-inner > .search-box {
         flex: 1;
         width: auto;
         min-width: 0;
@@ -186,33 +295,11 @@
         padding: 0 12px;
     }
 
-    .header-actions { margin-left: 0;gap: 10px;}
-
-    .header-bottom-inner { gap: 12px;}
-
-     .menu {
-        flex: 1;
-        min-width: 0;
-        margin-right: 0;
-        gap: 18px;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-
-    .menu-item { flex-shrink: 0; }
-    .menu-btn { white-space: nowrap; font-size: 12px; }
-
-     .location-btn {
-        width: auto;
-        height: 30px;
+    .header-actions {
         margin-left: 0;
-        padding: 4px 10px;
-        flex-shrink: 0;
-        font-size: 10px;
-        text-indent: 0;
+        gap: 10px;
     }
 }
-
 
 @media (max-width: 480px){
     .header-top { height: 56px;}
@@ -246,7 +333,6 @@
     }
 }
 
-
 @media (max-width: 360px){
      .header-top {height: 52px;}
     .header-bottom { height: 42px;}
@@ -268,8 +354,6 @@
 
     .location-btn { width: 28px; height: 28px; padding: 0; justify-content: center; }
     .location-btn span { display: none; }
-
-    
 
 }
 

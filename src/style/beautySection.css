@@ -44,6 +44,7 @@
 .beauty-page {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
 }
 
@@ -91,7 +92,11 @@
     left: 44px;
 }
 
-
+@media (max-width: 1000px) {
+    .beauty .product-card-name {
+        font-size: 13px;
+    }
+}
 @media (max-width: 768px){
     .beauty { padding-block: 20px;}
     .beauty > * { width: 94%; }
@@ -147,7 +152,10 @@
 @media (max-width: 360px){
     .beauty .beauty-tabs{ width: calc(96% - 64px);}
     .beauty-page{ gap: 8px; }
-    .beauty-page .product-card{ flex: 0 0 calc((100% - 8px) / 2);}
+    .beauty-page .product-card{ 
+        flex: 0 0 calc((100% - 8px) / 2);
+            height: 260px;
+    }
 
     .beauty .product-card-name{ font-size: 11px; min-height: 34px;}
 
