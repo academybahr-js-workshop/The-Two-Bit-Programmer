@@ -75,6 +75,16 @@
     background: #1e1e1e;
 }
 
+:root[data-theme="dark"] .products-filter-box {
+    background: #1e1e1e;
+    color: #fff;
+}
+
+:root[data-theme="dark"] .products-filter-item span,
+:root[data-theme="dark"] .product-card-description {
+    color: #fff;
+}
+
 :root[data-theme="dark"] .footer-top {
     background: #1e1e1e;
     
