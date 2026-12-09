@@ -39,6 +39,10 @@
   align-items: center;
   justify-content: center;
   padding-left: 80px;
+  gap: 50px;
+}
+.auth-pages-logo-control > .icon-btn {
+  background: #fff;
 }
 .auth-layout-form-control {
   width: 93%;
