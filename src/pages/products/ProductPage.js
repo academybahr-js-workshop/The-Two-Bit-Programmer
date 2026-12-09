@@ -1,0 +1,151 @@
+import { CustomBtn, CustomInput, FilterItems } from "../../components/index.js";
+import { Layout } from "../../components/layout/layout.js";
+import { ProductCard } from "../../components/productCard/productCard.js";
+import { products } from "../../data/product.js";
+import { brands } from "../../data/productPageBrand.js";
+import { categories } from "../../data/productPageCategories.js";
+import { html } from "../../package/events/index.js";
+
+const ProductPage = () => {
+
+  // Create product card
+  const productCards = products.map((product) => {
+    const oldPrice = product.discount
+      ? Math.round(product.price / (1 - product.discount / 100))
+      : 0;
+
+      return (`
+        <div class="products-item"
+          data-category="${product.categoryId}"
+          data-brand="${product.brandId}"
+          data-price="${product.price}"
+        >
+          ${ProductCard({
+            name: product.name,
+            image: product.image,
+            price: product.price,
+            oldPrice: oldPrice,
+            description: product.description,
+          })}
+        </div>
+      `)
+  });
+
+  
+  const categoryItem = FilterItems(categories, "products-category", () => {});
+
+  const brandItem = FilterItems(brands, "products-brand", () => {});
+
+
+  return Layout(html`
+
+    <div class="products-page container">
+
+      <div class="products-content">
+
+        <div class="products-sidebar">
+
+          <div class="products-filter-box">
+            <div class="products-filter-title">
+              <span>دسته بندی</span>
+              <span class="show-more">+نمایش بیشتر</span>
+            </div>
+            <div class="products-filter-list">
+              ${categoryItem}
+            </div>
+          </div>
+
+          <div class="products-filter-box">
+            <div class="products-filter-title">
+              <span>برند</span>
+              <span class="show-more">+نمایش بیشتر</span>
+            </div>
+            <div class="products-filter-list">
+              ${brandItem}
+            </div>
+          </div>
+          
+          <div class="products-filter-box">
+            <div class="products-filter-title">
+              <span>قیمت</span>
+            </div>
+            <div class="products-price-range">
+              ${CustomInput({
+                type: "range",
+                name: "products-price",
+                value: 100,
+                onInput: () => {}
+              })}
+            </div>
+            <div class="products-price-values">
+              <span>۰ تومان</span>
+              <span>۶۰۰,۰۰۰ تومان</span>
+            </div>
+            
+          </div>
+
+        </div>
+
+        <div class="products-main">
+
+          <div class="products-toolbar">
+            <div class="products-toolbar-info">
+              <p>مرتب سازی بر اساس :</p>
+              <select class="products-sort">
+                <option>جدیدترین</option>
+                <option>ارزان ترین</option>
+                <option>گران ترین</option>
+              </select>
+            </div>
+            <span class="products-result-count">
+                ${products.length} محصول
+            </span>
+          </div>
+
+          <div class="products-list">
+            ${productCards}
+          </div>
+
+          <div class="products-pagination">
+            ${CustomBtn({
+              text: "<",
+              onclick: () => {},
+              background: "#fff",
+              color: "#1E1E1E",
+              className: "pagination-btn",
+            })}
+
+            ${CustomBtn({
+              text: "1",
+              onclick: () => {},
+              background: "#fff",
+              color: "#1E1E1E",
+              className: "pagination-btn active",
+            })}
+
+            ${CustomBtn({
+              text: "۲",
+              onclick: () => {},
+              background: "#fff",
+              color: "#1E1E1E",
+              className: "pagination-btn",
+            })}
+
+            ${CustomBtn({
+              text: ">",
+              onclick: () => {},
+              background: "#fff",
+              color: "#1E1E1E",
+              className: "pagination-btn",
+            })}
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  `);
+
+};
+
+export default ProductPage;
