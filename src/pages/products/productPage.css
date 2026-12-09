@@ -149,3 +149,160 @@
   background: #f97316 !important;
   color: #fff !important;
 }
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+  .products-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .products-sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .products-filter-box {
+    flex: 1 1 calc(50% - 8px);
+    /* width: calc(50% - 8px); */
+    min-width: 0;
+  }
+  .products-filter-list {
+    flex-flow: row wrap;
+  }
+
+  .products-main {
+    width: 100%;
+  }
+
+  .products-item {
+    width: calc((100% - 18px) / 2);
+  }
+}
+@media (max-width: 600px) {
+
+  .products-page {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+
+  .products-sidebar {
+    gap: 10px;
+  }
+
+  .products-filter-box {
+    flex: 1 1 100%;
+    padding: 14px;
+  }
+
+  .products-toolbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .products-toolbar-info {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .products-toolbar-info p {
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .products-sort {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .products-list {
+    gap: 10px;
+  }
+
+  .products-item {
+    width: calc((100% - 10px) / 2);
+  }
+
+  .products-pagination {
+    gap: 7px;
+    margin-top: 20px;
+  }
+
+  .pagination-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 400px) {
+
+  .products-page {
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+
+  .products-filter-box {
+    padding: 12px;
+    border-radius: 9px;
+  }
+
+  .products-filter-title {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .products-filter-title .show-more {
+    font-size: 10px;
+  }
+
+  .products-filter-item {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .products-toolbar {
+    align-items: flex-start;
+  }
+
+  .products-result-count {
+    font-size: 10px;
+  }
+
+  .products-sort {
+    max-width: 125px;
+  }
+
+  .products-list {
+    gap: 8px;
+  }
+
+  .products-item {
+    width: calc((100% - 8px) / 2);
+    min-width: 0;
+  }
+
+  .products-item .product-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .products-price-values {
+    font-size: 9px;
+  }
+
+  .products-pagination {
+    gap: 6px;
+  }
+
+  .pagination-btn {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 14px;
+  }
+}

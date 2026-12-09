@@ -6,6 +6,5 @@ export const menuItems = [
     {id:"5" , title:"مواد پروتئینی" , path:"/protein"},
     {id:"6" , title:"میوه و سبزیجات" , path:"/fruits"},
     {id:"7" , title:"لوازم تحریر" , path:"/stationery"},
-    {id:"8" , title:"دخانیات" , path:"/tobacco"},
-    {id:"9" , title:"محصولات" , path:"/products"},
+    {id:"8" , title:"محصولات" , path:"/products"},
 ]
