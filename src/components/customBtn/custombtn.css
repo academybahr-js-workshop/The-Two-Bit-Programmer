@@ -1,5 +1,4 @@
-.btn-active,
-.btn-inactive {
+.btn {
   outline: none;
   border: 1px solid transparent;
   padding-inline: 12px;
@@ -10,11 +9,6 @@
   cursor: pointer;
   text-wrap: nowrap;
   font-family: "Iransans";
-}
-
-.btn-active {
-  background: #059669;
-  color: white;
 }
 
 .btn-inactive {
