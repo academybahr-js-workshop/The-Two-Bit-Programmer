@@ -5,7 +5,7 @@ import { LandingPage } from "./pages/Landing/Landing.js";
 import { createDataBase } from "./services/store.js";
 import { applySavedTheme } from "./package/theme/theme.js";
 
-const navigation = useNavigation()
+const navigation = useNavigation();
 
 navigation("/auth/login");
 navigation("/products");
