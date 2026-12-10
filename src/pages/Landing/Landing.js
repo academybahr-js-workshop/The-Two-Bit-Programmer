@@ -7,8 +7,14 @@ import { drinkProducts } from "../../data/drinkProducts.js"
 
 import { DoubleBanner } from "../../components/doubleBanners/doubleBanners.js"
 import { BeautySection } from "../../components/beautySection/beautySection.js"
+import { BeautyCollection } from "../../components/beautyCollection/beautyCollection.js"
+
+import { cleanerProducts } from "../../data/cleanerProducts.js"
+import { cannedProducts } from "../../data/cannedProducts.js"
+import { BrandList } from "../../components/sectionBrandList/sectionBrandList.js"
 
 import { ProductSection } from "../../components/productsection/productSection.js"
+import { Bigbanner } from "../../components/bigBanners/bigBanners.js"
 
 
 
@@ -37,6 +43,29 @@ export const LandingPage = () => {
 
         ${DoubleBanner()}
         ${BeautySection()}
+        ${BeautyCollection()}
+
+        ${ProductSection({
+            label: "شوینده",
+            title: "انواع محصولات شوینده و بهداشتی",
+            sliderName: "cleaners",
+            products: cleanerProducts
+        })}
+
+         ${ProductSection({
+            label: "کنسرو",
+            title: "کنسرو و غذای آماده و فوری",
+            sliderName: "canned",
+            products: cannedProducts
+        })}
+
+        ${BrandList()}
+
+        ${Bigbanner({
+            image:"./src/assets/images/banners/mahsolatPosti.png",
+            alt: "محصولات ساین اسکالپ تا ۴۰ درصد تخفیف"
+        })}
+
         
     `)
 }

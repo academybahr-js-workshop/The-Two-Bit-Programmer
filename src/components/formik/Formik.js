@@ -60,7 +60,14 @@ export const Formik = ({inputData, onSubmit, className, buttonText}) => {
           `)
         })
       }
-      ${CustomBtn({type: "submit", style: true, text: buttonText, onclick: () => {}})}
+      ${CustomBtn({
+        type: "submit",
+        text: buttonText,
+        background: "#059669",
+        color: "white",
+        className: "btn",
+        onclick: () => {}
+      })}
     </form>
   `)
 }

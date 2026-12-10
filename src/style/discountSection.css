@@ -39,3 +39,42 @@
     top: 445px;
     right: 480px;
 }
+
+@media (max-width: 768px) {
+    .discount { width: 94%; margin-top: 44px; }
+    .discount-box { padding: 20px 14px 64px; border-radius: 24px; }
+    .discount-header { font-size: 18px; }
+
+    .discount .slider-btn {
+        top: auto;
+        bottom: -46px;
+        transform: none;
+        width: 28px;
+        height: 28px;
+        margin-top: 0;
+        border-width: 2px;
+        font-size: 16px;
+    }
+
+    .discount .slider-btn-next { left: calc(50% - 36px); right: auto; }
+
+    .discount .slider-btn-prev { left: calc(50% + 8px); right: auto; }
+}
+
+@media (max-width: 480px) {
+
+    .discount { width: 96%; margin-top: 32px; }
+
+    .discount-box { padding: 16px 10px 58px; border-radius: 20px; }
+    .discount-header { font-size: 16px; }
+
+    .discount .slider-btn { bottom: -42px; width: 26px; height: 26px; font-size: 14px; }
+    
+    .discount .slider-btn-next { left: calc(50% - 34px); }
+    .discount .slider-btn-prev { left: calc(50% + 8px); }
+}
+
+@media (max-width: 360px) {
+
+    .discount-header { font-size: 15px; }
+}

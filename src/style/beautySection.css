@@ -44,6 +44,7 @@
 .beauty-page {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
 }
 
@@ -89,4 +90,75 @@
 
 .beauty .slider-btn-next {
     left: 44px;
+}
+
+@media (max-width: 1000px) {
+    .beauty .product-card-name {
+        font-size: 13px;
+    }
+}
+@media (max-width: 768px){
+    .beauty { padding-block: 20px;}
+    .beauty > * { width: 94%; }
+    .beauty .section-title { line-height: 32px; }
+
+    .beauty .beauty-tabs{
+        width: calc(94% - 84px);
+        margin-inline: 3% auto;
+        margin-top: 24px;
+        margin-bottom: 28px;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .beauty-tab { flex-shrink: 0; white-space: nowrap; padding: 5px 12px; font-size: 12px;}
+
+    .beauty-page { gap: 12px; }
+    .beauty-page .product-card { flex: 0 0 calc((100% - 12px) / 2); }
+
+    .beauty .product-card-name { font-size: 13px; min-height: 40px; }
+    .beauty .product-card-description,
+    .beauty .product-card-weight { font-size: 11px; }
+
+    .beauty .slider-btn { top: -58px; width: 30px; height: 30px; font-size: 16px; }
+    .beauty .slider-btn-prev { left: 0; right: auto; }
+    .beauty .slider-btn-next { left: 38px; }
+}
+
+@media (max-width: 480px){
+    .beauty > * { width: 96%; }
+
+    .beauty .beauty-tabs {
+        width: calc(96% - 72px);
+        margin-inline: 2% auto;
+        margin-top: 18px;
+        margin-bottom: 24px;
+    }
+
+    .beauty-tab {padding: 4px 10px; font-size: 11px;}
+
+    .beauty-page { gap: 10px; }
+    .beauty-page .product-card { flex: 0 0 calc((100% - 10px) / 2); }
+
+    .beauty .product-card-name {font-size: 12px; min-height: 36px;}
+    .beauty .product-card-description,
+    .beauty .product-card-weight { font-size: 10px; }
+
+    .beauty .slider-btn {top: -52px; width: 28px; height: 28px; font-size: 14px;}
+    .beauty .slider-btn-next { left: 34px; }
+}
+
+@media (max-width: 360px){
+    .beauty .beauty-tabs{ width: calc(96% - 64px);}
+    .beauty-page{ gap: 8px; }
+    .beauty-page .product-card{ 
+        flex: 0 0 calc((100% - 8px) / 2);
+            height: 260px;
+    }
+
+    .beauty .product-card-name{ font-size: 11px; min-height: 34px;}
+
+    .beauty .slider-btn{ top: -50px; width: 26px; height: 26px;}
+    .beauty .slider-btn-next{ left: 32px; }
 }

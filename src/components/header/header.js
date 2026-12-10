@@ -3,6 +3,8 @@ import { useNavigation} from "../../package/router/router.js"
 import { menuItems } from "../../data/menu.js"
 import { Logo } from "../index.js"
 
+import { toggleTheme } from "../../package/theme/theme.js"
+
 
 
 
@@ -50,11 +52,11 @@ export const Header = () => {
 
                     <div class="header-actions">
 
-                        <button class="icon-btn  theme-btn"  title="دارک مود">
+                        <button class="icon-btn  theme-btn"  title="دارک مود"  onclick=${() => toggleTheme()}>
                             <img src="./src/assets/icons/darkMode.png" alt="">
                         </button>
 
-                         <button class="icon-btn  user-btn"  title="حساب کاربری">
+                         <button class="icon-btn  user-btn"  title="حساب کاربری" onclick=${() => {navigation("/auth/login")}}>
                             <img src="./src/assets/icons/user.png" alt="">
                         </button>
 
@@ -71,6 +73,12 @@ export const Header = () => {
             <nav class="header-bottom">
 
                 <div class="container header-bottom-inner">
+
+                    <button class="hamburger-btn" onclick=${() => {
+                        document.querySelector(".header-bottom-inner").classList.toggle("mobile-menu-open")
+                    }}>
+                        ☰
+                    </button>
 
                     <ul class="menu"> ${menuListItems} </ul>
 

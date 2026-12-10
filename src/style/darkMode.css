@@ -1,0 +1,120 @@
+:root[data-theme="dark"] body {
+    background: #121212;
+    color: #fff;
+}
+:root[data-theme="dark"] .auth-layout,
+:root[data-theme="dark"] .auth-layout-card {
+    background: #1c1c1c;
+}
+:root[data-theme="dark"] .auth-pages-form-controller {
+    background: #000000;
+}
+:root[data-theme="dark"] .auth-pages-form-controller .icon-btn {
+    background-color: #fff;
+}
+:root[data-theme="dark"] .auth-layout-bottom-right-text {
+    color: #fff;
+}
+
+:root[data-theme="dark"] .header-bottom {
+    background: #1e1e1e;
+    
+}:root[data-theme="dark"] .menu-btn {
+    color: #fff;
+}
+
+:root[data-theme="dark"] .section-title-label,
+:root[data-theme="dark"] .section-title-text {
+    color: #fff;
+}
+
+:root[data-theme="dark"] .category-circle {
+    background: #1e1e1e;
+}
+
+:root[data-theme="dark"] .category-name {
+    color: #fff;
+}
+
+:root[data-theme="dark"] .category-count {
+    color: #a0a0a0;
+}
+
+
+
+:root[data-theme="dark"] .product-card {
+    background: #1e1e1e;
+}
+
+:root[data-theme="dark"] .product-card-name,
+:root[data-theme="dark"] .product-card-price {
+    color: #fff;
+}
+
+:root[data-theme="dark"] .product-card-weight,
+:root[data-theme="dark"] .product-card-description,
+:root[data-theme="dark"] .product-card-old-price {
+    color: #a0a0a0;
+}
+
+:root[data-theme="dark"] .product-card-add-btn {
+    background: #1f3a2d;
+}
+
+:root[data-theme="dark"] .beauty-tab {
+    background: #1e1e1e;
+    color: #fff;
+}
+
+:root[data-theme="dark"] .beauty-tab-active {
+    background: #f97316;
+    color: #fff;
+}
+
+:root[data-theme="dark"] .beauty-collection-box {
+    background: #3a2326;
+}
+
+:root[data-theme="dark"] .beauty-collection-text {
+    color: #d0d0d0;
+}
+
+:root[data-theme="dark"] .beauty-collection-btn {
+    border-color: #fff;
+    color: #fff;
+}
+
+:root[data-theme="dark"] .brand-item {
+    background: #1e1e1e;
+}
+
+:root[data-theme="dark"] .products-filter-box {
+    background: #1e1e1e;
+    color: #fff;
+}
+
+:root[data-theme="dark"] .products-filter-item span,
+:root[data-theme="dark"] .product-card-description {
+    color: #fff;
+}
+
+:root[data-theme="dark"] .footer-top {
+    background: #1e1e1e;
+    
+}
+
+
+:root[data-theme="dark"] .footer-title,
+:root[data-theme="dark"] .footer-text,
+:root[data-theme="dark"] .footer-link,
+:root[data-theme="dark"] .footer-contact{
+    color: #fff;
+}
+
+:root[data-theme="dark"] .footer-badge{
+    background: #2a2a2a;
+    border-color: #333;
+}
+
+
+
