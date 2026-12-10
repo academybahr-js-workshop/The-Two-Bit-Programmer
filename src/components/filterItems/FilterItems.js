@@ -8,7 +8,7 @@ export const FilterItems = (items, name, filterProducts) => {
           type: "checkbox",
           name: name,
           value: item.id,
-          onInput: filterProducts()
+          onInput: filterProducts
       })}
 
       <span>${item.name}</span>

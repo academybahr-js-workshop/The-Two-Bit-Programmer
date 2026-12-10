@@ -12,6 +12,9 @@
 :root[data-theme="dark"] .auth-pages-form-controller .icon-btn {
     background-color: #fff;
 }
+:root[data-theme="dark"] .auth-layout-bottom-right-text {
+    color: #fff;
+}
 
 :root[data-theme="dark"] .header-bottom {
     background: #1e1e1e;
