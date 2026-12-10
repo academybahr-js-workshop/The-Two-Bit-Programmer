@@ -2,6 +2,19 @@
     background: #121212;
     color: #fff;
 }
+:root[data-theme="dark"] .auth-layout,
+:root[data-theme="dark"] .auth-layout-card {
+    background: #1c1c1c;
+}
+:root[data-theme="dark"] .auth-pages-form-controller {
+    background: #000000;
+}
+:root[data-theme="dark"] .auth-pages-form-controller .icon-btn {
+    background-color: #fff;
+}
+:root[data-theme="dark"] .auth-layout-bottom-right-text {
+    color: #fff;
+}
 
 :root[data-theme="dark"] .header-bottom {
     background: #1e1e1e;
@@ -73,6 +86,16 @@
 
 :root[data-theme="dark"] .brand-item {
     background: #1e1e1e;
+}
+
+:root[data-theme="dark"] .products-filter-box {
+    background: #1e1e1e;
+    color: #fff;
+}
+
+:root[data-theme="dark"] .products-filter-item span,
+:root[data-theme="dark"] .product-card-description {
+    color: #fff;
 }
 
 :root[data-theme="dark"] .footer-top {

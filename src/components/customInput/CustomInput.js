@@ -24,9 +24,19 @@ export const CustomInput = ({containerWidth, type, placeholder, onInput, value, 
       <input 
         type="${type == "password" ? inputPasswordType : type}" 
         placeholder="${placeholder}"
+        onchange=${(event) => {
+          if(type == "checkbox") {
+            onInput?.(event.target.checked)
+          } else {
+            setInputValue(event.target.value);
+            onInput?.(event.target.value);
+          }
+        }}
         oninput=${(event) => {
-          setInputValue(event.target.value)
-          onInput?.(event.target.value)
+          if (type != "checkbox") {
+            setInputValue(event.target.value);
+            onInput?.(event.target.value);
+          }
         }}
         name="${name}"
         value="${inputValue}"

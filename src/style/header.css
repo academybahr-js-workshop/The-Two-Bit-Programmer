@@ -84,8 +84,7 @@
     margin-left:35px;
 
 }
-
-.header-actions > .icon-btn{
+.icon-btn {
     display: flex;
     align-items: center;
     width: 23px;
