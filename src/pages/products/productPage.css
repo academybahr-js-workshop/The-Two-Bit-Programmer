@@ -143,6 +143,9 @@
   border: none;
   font-family: inherit;
   font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
 }
 .pagination-btn.active {

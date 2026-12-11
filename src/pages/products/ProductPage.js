@@ -1,32 +1,46 @@
-import { CustomBtn, CustomInput, FilterItems } from "../../components/index.js";
+import { CustomInput, FilterItems, Pagination } from "../../components/index.js";
 import { Layout } from "../../components/layout/layout.js";
 import { ProductCard } from "../../components/productCard/productCard.js";
 import { products } from "../../data/product.js";
 import { brands } from "../../data/productPageBrand.js";
 import { categories } from "../../data/productPageCategories.js";
 import { html } from "../../package/events/index.js";
+import { scrollToTop } from "../../package/scrollTop.js";
 import { useState } from "../../package/state/index.js";
 
 const ProductPage = () => {
 
-  // Filter
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [priceValue, setPriceValue] = useState(100);
   const [sortType, setSortType] = useState("newest");
+  
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 12;
 
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+    scrollToTop();
+  };
+  
+  // Filter
   const changeCategory = (id, isChecked) => {
     isChecked ?
       setSelectedCategories([...selectedCategories, id]) :
       setSelectedCategories(selectedCategories.filter((item) => item != id));
+
+    setCurrentPage(1);
   }
   const changeBrand = (id, isChecked) => {
     isChecked ?
       setSelectedBrands([...selectedBrands, id]) :
       setSelectedBrands(selectedBrands.filter((item) => item !== id))
+
+    setCurrentPage(1);
   };
   const changePrice = (value) => {
     setPriceValue(Number(value));
+    setCurrentPage(1);
   };
 
   const maxPrice = priceValue * 6000;
@@ -45,6 +59,7 @@ const ProductPage = () => {
   // Sorting-section
   const changeSort = (event) => {
     setSortType(event.target.value);
+    setCurrentPage(1);
   };
 
   if (sortType == "cheap") {
@@ -59,8 +74,17 @@ const ProductPage = () => {
     filteredProducts.sort((a, b) => b.discount - a.discount);
   }
 
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+
+  const displayedProducts = filteredProducts.slice(
+      startIndex,
+      startIndex + itemsPerPage
+  );
+
   // Create product card
-  const productCards = filteredProducts.map((product) => {
+  const productCards = displayedProducts.map((product) => {
     const oldPrice = product.discount
       ? Math.round(product.price / (1 - product.discount / 100))
       : 0;
@@ -159,40 +183,11 @@ const ProductPage = () => {
             ${productCards}
           </div>
 
-          <div class="products-pagination">
-            ${CustomBtn({
-              text: "<",
-              onclick: () => {},
-              background: "#fff",
-              color: "#1E1E1E",
-              className: "pagination-btn",
-            })}
-
-            ${CustomBtn({
-              text: "1",
-              onclick: () => {},
-              background: "#fff",
-              color: "#1E1E1E",
-              className: "pagination-btn active",
-            })}
-
-            ${CustomBtn({
-              text: "۲",
-              onclick: () => {},
-              background: "#fff",
-              color: "#1E1E1E",
-              className: "pagination-btn",
-            })}
-
-            ${CustomBtn({
-              text: ">",
-              onclick: () => {},
-              background: "#fff",
-              color: "#1E1E1E",
-              className: "pagination-btn",
-            })}
-
-          </div>
+          ${Pagination({
+            totalPages,
+            currentPage,
+            onPageChange: handlePageChange,
+          })}
         </div>
       </div>
     </div>
