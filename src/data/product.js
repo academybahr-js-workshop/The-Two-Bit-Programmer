@@ -16,10 +16,11 @@ export const products = [
     {id:13 , name:"کنسرو ذرت شیرین طبیعت" , description:"توضیحات" , price:84900 , discount:10 , image:"./src/assets/images/canned/zorat.svg" , categoryId:5 , brandId:5 , stock:6},
     {id:14 , name:"کنسرو لوبیا چیتی با سس گوجه فرنگی رعنا" , description:"توضیحات" , price:75000 , discount:0 , image:"./src/assets/images/canned/lobia.svg" , categoryId:5 , brandId:14 , stock:10},
     {id:15 , name:"کنسرو عدس رعنا" , description:"توضیحات" , price:69000 , discount:0 , image:"./src/assets/images/canned/adas.svg", categoryId:5 , brandId:14 , stock:10},
-    {id:16 , name:"کنسرو عدس رعنا" , description:"توضیحات" , price:69000 , discount:0 , image:"./src/assets/images/canned/adas.svg", categoryId:5 , brandId:14 , stock:10},
+    {id:16 , name:"کنسرو ماهی" , description:"توضیحات" , price:190000 , discount:13 , image:"./src/assets/images/canned/fish.svg", categoryId:5 , brandId:14 , stock:10},
     {id:17 , name:"کنسرو ذرت شیرین طبیعت" , description:"توضیحات" , price:84900 , discount:10 , image:"./src/assets/images/canned/zorat.svg" , categoryId:5 , brandId:5 , stock:6},
     {id:18 , name:"مایع لباسشویی پرسیل مدل لاوندر" , description:"توضیحات" , price:363910 , discount:10 , image:"./src/assets/images/cleaner/persil.svg" , categoryId:4 , brandId:11 , stock:9},
     {id:19 , name:"اسپری خوشبو کننده هوا کامفورت مدل Apple Blossom" , description:"توضیحات" , price:137300 , discount:0 , image:"./src/assets/images/cleaner/khoshbokonande.svg" , categoryId:4 , brandId:13 , stock:2},
     {id:20 , name:"مایع ظرفشویی گلرنگ مدل پرتغالی" , description:"توضیحات" , price:246790 , discount:20 , image:"./src/assets/images/cleaner/golrang.svg" , categoryId:4 , brandId:12 , stock:15},
     {id:21 , name:"مایع ماشین لباسشویی کامفورت مدل لباس های رنگی" , description:"توضیحات" , price:324500 , discount:0 , image:"./src/assets/images/cleaner/comfort.svg" , categoryId:4 , brandId:13 , stock:2},
+    {id:22 , name:"آب معدنی" , description:"توضیحات" , price:135000 , discount:0 , image:"./src/assets/images/drink/water.svg" , categoryId:3 , brandId:16 , stock:13},
 ]
