@@ -2,6 +2,9 @@
     background: #121212;
     color: #fff;
 }
+:root[data-theme="dark"] .header-top {
+    background: #202e22;
+}
 :root[data-theme="dark"] .auth-layout,
 :root[data-theme="dark"] .auth-layout-card {
     background: #1c1c1c;
@@ -9,8 +12,9 @@
 :root[data-theme="dark"] .auth-pages-form-controller {
     background: #000000;
 }
-:root[data-theme="dark"] .auth-pages-form-controller .icon-btn {
-    background-color: #fff;
+
+:root[data-theme="dark"] .theme-btn {
+    color: #f59e0b;
 }
 :root[data-theme="dark"] .auth-layout-bottom-right-text {
     color: #fff;

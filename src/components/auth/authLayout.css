@@ -41,9 +41,6 @@
   padding-left: 80px;
   gap: 50px;
 }
-.auth-pages-logo-control > .icon-btn {
-  background: #fff;
-}
 .auth-layout-form-control {
   width: 93%;
   display: flex;

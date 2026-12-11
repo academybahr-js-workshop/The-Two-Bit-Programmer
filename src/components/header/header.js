@@ -3,7 +3,7 @@ import { useNavigation} from "../../package/router/router.js"
 import { menuItems } from "../../data/menu.js"
 import { Logo } from "../index.js"
 
-import { toggleTheme } from "../../package/theme/theme.js"
+import { toggleTheme, getThemeIcon } from "../../package/theme/theme.js"
 
 
 
@@ -53,15 +53,15 @@ export const Header = () => {
                     <div class="header-actions">
 
                         <button class="icon-btn  theme-btn"  title="دارک مود"  onclick=${() => toggleTheme()}>
-                            <img src="./src/assets/icons/darkMode.png" alt="">
+                            ${getThemeIcon()}
                         </button>
 
                          <button class="icon-btn  user-btn"  title="حساب کاربری" onclick=${() => {navigation("/auth/login")}}>
-                            <img src="./src/assets/icons/user.png" alt="">
+                            <img src="./src/assets/icons/user.svg" alt="">
                         </button>
 
                          <button class="icon-btn  cart-btn"  title="سبد خرید">
-                            <img src="./src/assets/icons/shoppingBasket.png" alt="">
+                            <img src="./src/assets/icons/shopping-basket.svg" alt="">
                         </button>
                     
                     </div>
