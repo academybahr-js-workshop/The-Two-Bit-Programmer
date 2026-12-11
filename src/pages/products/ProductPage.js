@@ -41,7 +41,7 @@ const ProductPage = () => {
       product.price < maxPrice
     );
   });
-  
+
   // Sorting-section
   const changeSort = (event) => {
     setSortType(event.target.value);
@@ -53,6 +53,10 @@ const ProductPage = () => {
     filteredProducts.sort((a, b) => b.price - a.price);
   } else if (sortType == "newest") {
     filteredProducts.sort((a, b) => b.id - a.id);
+  } else if (sortType == "stock") {
+    filteredProducts.sort((a, b) => b.stock - a.stock);
+  } else if (sortType == "discount") {
+    filteredProducts.sort((a, b) => b.discount - a.discount);
   }
 
   // Create product card
@@ -142,6 +146,8 @@ const ProductPage = () => {
                 <option value="newest" ${sortType == "newest" ? "selected" : ""}>جدیدترین</option>
                 <option value="cheap" ${sortType == "cheap" ? "selected" : ""}>ارزان ترین</option>
                 <option value="expensive" ${sortType == "expensive" ? "selected" : ""}>گران ترین</option>
+                <option value="stock" ${sortType == "stock" ? "selected" : ""}>موجودی</option>
+                <option value="discount" ${sortType == "discount" ? "selected" : ""}>پر تخفیف ترین</option>
               </select>
             </div>
             <span class="products-result-count">
