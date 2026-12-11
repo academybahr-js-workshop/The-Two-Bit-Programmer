@@ -141,6 +141,9 @@
     z-index: 2;
     animation: theme-to-light 0.8s ease-in-out forwards;
 }
+:root[data-theme="dark"] {
+    scrollbar-color: #059669 #1e1e1e;
+}
 
 @keyframes theme-to-dark {
     from {
