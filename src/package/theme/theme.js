@@ -27,11 +27,19 @@ export const toggleTheme = () => {
     const current = document.documentElement.getAttribute("data-theme")
     const next = current === "dark" ? "light" : "dark"
 
-    applyTheme(next)
+    const changeTheme = () => {
+        applyTheme(next)
 
-    document.querySelectorAll(".theme-btn").forEach((btn) => {
-        btn.textContent = getThemeIcon()
-    })
+        document.querySelectorAll(".theme-btn").forEach((btn) => {
+            btn.textContent = getThemeIcon()
+        })
+    }
+
+    if (document.startViewTransition) {
+        document.startViewTransition(changeTheme)
+    } else {
+        changeTheme()
+    }
 
     try{
         localStorage.setItem(THEME_KEY, next)
