@@ -2,7 +2,7 @@ import { html } from "../../package/events/index.js"
 import { useState } from "../../package/state/index.js";
 import { IconComp } from "../icon-comp/IconComp.js";
 
-export const CustomInput = ({containerWidth, type, placeholder, onInput, value, name, leftIcon, rightIcon}) => {
+export const CustomInput = ({containerWidth, type, placeholder, onInput, value, name, leftIcon, rightIcon, checked}) => {
 
   const [inputPasswordType, setInputPasswordType] = useState("password");
   const [showPasswordFlag, setShowPasswordFlag] = useState(false);
@@ -40,6 +40,7 @@ export const CustomInput = ({containerWidth, type, placeholder, onInput, value, 
         }}
         name="${name}"
         value="${inputValue}"
+        ${checked ? "checked" : ""}
       />
       </div>
       ${

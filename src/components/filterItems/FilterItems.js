@@ -1,6 +1,6 @@
 import { CustomInput } from "../index.js";
 
-export const FilterItems = (items, name, filterProducts) => {
+export const FilterItems = (items, name, filterProducts, selectedIds = []) => {
   return(items.map((item) => `
     <label class="products-filter-item">
 
@@ -8,7 +8,8 @@ export const FilterItems = (items, name, filterProducts) => {
           type: "checkbox",
           name: name,
           value: item.id,
-          onInput: filterProducts
+          checked: selectedIds.includes(item.id),
+          onInput: (checked) => filterProducts(item.id, checked)
       })}
 
       <span>${item.name}</span>
