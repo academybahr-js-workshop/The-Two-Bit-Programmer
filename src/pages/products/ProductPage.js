@@ -13,20 +13,17 @@ const ProductPage = () => {
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [priceValue, setPriceValue] = useState(100);
+  const [sortType, setSortType] = useState("newest");
 
   const changeCategory = (id, isChecked) => {
-    if (isChecked) {
-      setSelectedCategories([...selectedCategories, id]);
-    } else {
+    isChecked ?
+      setSelectedCategories([...selectedCategories, id]) :
       setSelectedCategories(selectedCategories.filter((item) => item != id));
-    }
   }
   const changeBrand = (id, isChecked) => {
-    if (isChecked) {
-      setSelectedBrands([...selectedBrands, id]);
-    } else {
-      setSelectedBrands(selectedBrands.filter((item) => item !== id));
-    }
+    isChecked ?
+      setSelectedBrands([...selectedBrands, id]) :
+      setSelectedBrands(selectedBrands.filter((item) => item !== id))
   };
   const changePrice = (value) => {
     setPriceValue(Number(value));
@@ -43,7 +40,19 @@ const ProductPage = () => {
       (noBrandSelected || selectedBrands.includes(product.brandId)) &&
       product.price < maxPrice
     );
-  })
+  });
+
+  const changeSort = (event) => {
+    setSortType(event.target.value);
+  };
+
+  if (sortType == "cheap") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+  } else if (sortType == "expensive") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+  } else if (sortType == "newest") {
+    filteredProducts.sort((a, b) => b.id - a.id);
+  }
 
   // Create product card
   const productCards = filteredProducts.map((product) => {
@@ -128,10 +137,10 @@ const ProductPage = () => {
           <div class="products-toolbar">
             <div class="products-toolbar-info">
               <p>مرتب سازی بر اساس :</p>
-              <select class="products-sort">
-                <option>جدیدترین</option>
-                <option>ارزان ترین</option>
-                <option>گران ترین</option>
+              <select class="products-sort" onchange=${changeSort}>
+                <option value="newest" ${sortType == "newest" ? "selected" : ""}>جدیدترین</option>
+                <option value="cheap" ${sortType == "cheap" ? "selected" : ""}>ارزان ترین</option>
+                <option value="expensive" ${sortType == "expensive" ? "selected" : ""}>گران ترین</option>
               </select>
             </div>
             <span class="products-result-count">
