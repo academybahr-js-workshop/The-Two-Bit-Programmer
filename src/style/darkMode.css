@@ -103,10 +103,11 @@
 }
 
 :root[data-theme="dark"] .footer-top {
-    background: #1e1e1e;
-    
+    background: #1e1e1e; 
 }
-
+:root[data-theme="dark"] .footer-bottom {
+    background: #262626; 
+}
 
 :root[data-theme="dark"] .footer-title,
 :root[data-theme="dark"] .footer-text,

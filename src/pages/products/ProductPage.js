@@ -12,7 +12,7 @@ const ProductPage = () => {
 
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedBrands, setSelectedBrands] = useState([]);
-  const [priceValue, setPriceValue] = useState(100);
+  const [priceValue, setPriceValue] = useState(60);
   const [sortType, setSortType] = useState("newest");
   
   const [currentPage, setCurrentPage] = useState(1);
@@ -43,7 +43,7 @@ const ProductPage = () => {
     setCurrentPage(1);
   };
 
-  const maxPrice = priceValue * 6000;
+  const maxPrice = priceValue * 10000;
 
   const filteredProducts = products.filter((product) => {
     const noCategorySelected = selectedCategories.length == 0;
