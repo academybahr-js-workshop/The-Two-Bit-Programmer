@@ -41,7 +41,8 @@ const ProductPage = () => {
       product.price < maxPrice
     );
   });
-
+  
+  // Sorting-section
   const changeSort = (event) => {
     setSortType(event.target.value);
   };
