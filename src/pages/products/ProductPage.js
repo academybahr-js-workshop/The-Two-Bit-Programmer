@@ -18,6 +18,9 @@ const ProductPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
 
+  const [showAllBrands, setShowAllBrands] = useState(false);
+  const [showAllCategories, setShowAllCategories] = useState(false);
+
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
     scrollToTop();
@@ -120,20 +123,33 @@ const ProductPage = () => {
 
         <div class="products-sidebar">
 
-          <div class="products-filter-box">
+          <div class="products-filter-box category-filter-container ${showAllCategories ? "open" : ""}">
             <div class="products-filter-title">
               <span>دسته بندی</span>
-              <span class="show-more">+ نمایش بیشتر</span>
+              ${categories.length > 5 ? html`
+                <span class="show-more" onclick=${() => {
+                  setShowAllCategories(!showAllCategories);
+                }}>
+                  ${showAllCategories ? "- نمایش کمتر" : "+ نمایش بیشتر"}
+                </span>
+              ` : ""}
             </div>
+
             <div class="products-filter-list">
               ${categoryItem}
             </div>
           </div>
 
-          <div class="products-filter-box">
+          <div class="products-filter-box brand-Filter-Container ${showAllBrands ? "open" : ""}" id="brandFilterContainer">
             <div class="products-filter-title">
               <span>برند</span>
-              <span class="show-more">+ نمایش بیشتر</span>
+              ${brands.length > 5 ? html`
+                <span class="show-more" onclick=${() => {
+                  setShowAllBrands(!showAllBrands);
+                }}>
+                  ${showAllBrands ? "- نمایش کمتر" : "+ نمایش بیشتر"}
+                </span>
+              ` : ""}
             </div>
             <div class="products-filter-list">
               ${brandItem}
