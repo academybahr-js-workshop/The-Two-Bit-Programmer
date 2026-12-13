@@ -25,7 +25,7 @@
   overflow: hidden;
 }
 .products-filter-box.open {
-  height: 545px;
+  height: auto;
 }
 .brand-Filter-Container,
 .category-filter-container {
