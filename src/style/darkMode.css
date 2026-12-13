@@ -2,6 +2,9 @@
     background: #121212;
     color: #fff;
 }
+:root[data-theme="dark"] .header-top {
+    background: #202e22;
+}
 :root[data-theme="dark"] .auth-layout,
 :root[data-theme="dark"] .auth-layout-card {
     background: #1c1c1c;
@@ -9,8 +12,9 @@
 :root[data-theme="dark"] .auth-pages-form-controller {
     background: #000000;
 }
-:root[data-theme="dark"] .auth-pages-form-controller .icon-btn {
-    background-color: #fff;
+
+:root[data-theme="dark"] .theme-btn {
+    color: #f59e0b;
 }
 :root[data-theme="dark"] .auth-layout-bottom-right-text {
     color: #fff;
@@ -99,10 +103,11 @@
 }
 
 :root[data-theme="dark"] .footer-top {
-    background: #1e1e1e;
-    
+    background: #1e1e1e; 
 }
-
+:root[data-theme="dark"] .footer-bottom {
+    background: #262626; 
+}
 
 :root[data-theme="dark"] .footer-title,
 :root[data-theme="dark"] .footer-text,
@@ -116,5 +121,45 @@
     border-color: #333;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
 
+:root[data-theme="dark"]::view-transition-old(root) {
+    z-index: 1;
+}
+:root[data-theme="dark"]::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-to-dark 0.8s ease-in-out forwards;
+}
 
+:root[data-theme="light"]::view-transition-new(root) {
+    z-index: 1;
+}
+:root[data-theme="light"]::view-transition-old(root) {
+    z-index: 2;
+    animation: theme-to-light 0.8s ease-in-out forwards;
+}
+:root[data-theme="dark"] {
+    scrollbar-color: #059669 #1e1e1e;
+}
+
+@keyframes theme-to-dark {
+    from {
+        clip-path: circle(0 at 0 0);
+    }
+    to {
+        clip-path: circle(150% at 0 0);
+    }
+}
+
+@keyframes theme-to-light {
+    from {
+        clip-path: circle(150% at 0 0);
+    }
+    to {
+        clip-path: circle(0 at 0 0);
+    }
+}

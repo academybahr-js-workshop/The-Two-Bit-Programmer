@@ -1,6 +1,6 @@
 import { html } from "../../package/events/index.js";
 import { useNavigation } from "../../package/router/router.js"
-import { toggleTheme } from "../../package/theme/theme.js";
+import { toggleTheme, getThemeIcon } from "../../package/theme/theme.js";
 import { Logo } from "../index.js"
 
 export const AuthLayout = ({formChildren, leftText="", rightText="", leftTextOnClick}) => {
@@ -18,7 +18,7 @@ export const AuthLayout = ({formChildren, leftText="", rightText="", leftTextOnC
             iconColor: "green",
           })}
           <button class="icon-btn  theme-btn"  title="دارک مود"  onclick=${() => toggleTheme()}>
-            <img src="./src/assets/icons/darkMode.png" alt="">
+            ${getThemeIcon()}
           </button>
         </div>
 
