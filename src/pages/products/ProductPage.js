@@ -1,15 +1,90 @@
-import { CustomBtn, CustomInput, FilterItems } from "../../components/index.js";
+import { CustomInput, FilterItems, Pagination } from "../../components/index.js";
 import { Layout } from "../../components/layout/layout.js";
 import { ProductCard } from "../../components/productCard/productCard.js";
 import { products } from "../../data/product.js";
 import { brands } from "../../data/productPageBrand.js";
 import { categories } from "../../data/productPageCategories.js";
 import { html } from "../../package/events/index.js";
+import { scrollToTop } from "../../package/scrollTop.js";
+import { useState } from "../../package/state/index.js";
 
 const ProductPage = () => {
 
+  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedBrands, setSelectedBrands] = useState([]);
+  const [priceValue, setPriceValue] = useState(60);
+  const [sortType, setSortType] = useState("newest");
+  
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 12;
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+    scrollToTop();
+  };
+  
+  // Filter
+  const changeCategory = (id, isChecked) => {
+    isChecked ?
+      setSelectedCategories([...selectedCategories, id]) :
+      setSelectedCategories(selectedCategories.filter((item) => item != id));
+
+    setCurrentPage(1);
+  }
+  const changeBrand = (id, isChecked) => {
+    isChecked ?
+      setSelectedBrands([...selectedBrands, id]) :
+      setSelectedBrands(selectedBrands.filter((item) => item !== id))
+
+    setCurrentPage(1);
+  };
+  const changePrice = (value) => {
+    setPriceValue(Number(value));
+    setCurrentPage(1);
+  };
+
+  const maxPrice = priceValue * 10000;
+
+  const filteredProducts = products.filter((product) => {
+    const noCategorySelected = selectedCategories.length == 0;
+    const noBrandSelected = selectedBrands.length == 0;
+
+    return (
+      (noCategorySelected || selectedCategories.includes(product.categoryId)) &&
+      (noBrandSelected || selectedBrands.includes(product.brandId)) &&
+      product.price < maxPrice
+    );
+  });
+
+  // Sorting-section
+  const changeSort = (event) => {
+    setSortType(event.target.value);
+    setCurrentPage(1);
+  };
+
+  if (sortType == "cheap") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+  } else if (sortType == "expensive") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+  } else if (sortType == "newest") {
+    filteredProducts.sort((a, b) => b.id - a.id);
+  } else if (sortType == "stock") {
+    filteredProducts.sort((a, b) => b.stock - a.stock);
+  } else if (sortType == "discount") {
+    filteredProducts.sort((a, b) => b.discount - a.discount);
+  }
+
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+
+  const displayedProducts = filteredProducts.slice(
+      startIndex,
+      startIndex + itemsPerPage
+  );
+
   // Create product card
-  const productCards = products.map((product) => {
+  const productCards = displayedProducts.map((product) => {
     const oldPrice = product.discount
       ? Math.round(product.price / (1 - product.discount / 100))
       : 0;
@@ -32,9 +107,9 @@ const ProductPage = () => {
   });
 
   
-  const categoryItem = FilterItems(categories, "products-category", () => {});
+  const categoryItem = FilterItems(categories, "products-category", changeCategory, selectedCategories);
 
-  const brandItem = FilterItems(brands, "products-brand", () => {});
+  const brandItem = FilterItems(brands, "products-brand", changeBrand, selectedBrands);
 
 
   return Layout(html`
@@ -48,7 +123,7 @@ const ProductPage = () => {
           <div class="products-filter-box">
             <div class="products-filter-title">
               <span>دسته بندی</span>
-              <span class="show-more">+نمایش بیشتر</span>
+              <span class="show-more">+ نمایش بیشتر</span>
             </div>
             <div class="products-filter-list">
               ${categoryItem}
@@ -58,7 +133,7 @@ const ProductPage = () => {
           <div class="products-filter-box">
             <div class="products-filter-title">
               <span>برند</span>
-              <span class="show-more">+نمایش بیشتر</span>
+              <span class="show-more">+ نمایش بیشتر</span>
             </div>
             <div class="products-filter-list">
               ${brandItem}
@@ -74,12 +149,12 @@ const ProductPage = () => {
                 type: "range",
                 name: "products-price",
                 value: 100,
-                onInput: () => {}
+                onInput: changePrice
               })}
             </div>
             <div class="products-price-values">
               <span>۰ تومان</span>
-              <span>۶۰۰,۰۰۰ تومان</span>
+              <span>${maxPrice.toLocaleString("fa-IR")} تومان</span>
             </div>
             
           </div>
@@ -91,14 +166,16 @@ const ProductPage = () => {
           <div class="products-toolbar">
             <div class="products-toolbar-info">
               <p>مرتب سازی بر اساس :</p>
-              <select class="products-sort">
-                <option>جدیدترین</option>
-                <option>ارزان ترین</option>
-                <option>گران ترین</option>
+              <select class="products-sort" onchange=${changeSort}>
+                <option value="newest" ${sortType == "newest" ? "selected" : ""}>جدیدترین</option>
+                <option value="cheap" ${sortType == "cheap" ? "selected" : ""}>ارزان ترین</option>
+                <option value="expensive" ${sortType == "expensive" ? "selected" : ""}>گران ترین</option>
+                <option value="stock" ${sortType == "stock" ? "selected" : ""}>موجودی</option>
+                <option value="discount" ${sortType == "discount" ? "selected" : ""}>پر تخفیف ترین</option>
               </select>
             </div>
             <span class="products-result-count">
-                ${products.length} محصول
+                ${filteredProducts.length} محصول
             </span>
           </div>
 
@@ -106,40 +183,11 @@ const ProductPage = () => {
             ${productCards}
           </div>
 
-          <div class="products-pagination">
-            ${CustomBtn({
-              text: "<",
-              onclick: () => {},
-              background: "#fff",
-              color: "#1E1E1E",
-              className: "pagination-btn",
-            })}
-
-            ${CustomBtn({
-              text: "1",
-              onclick: () => {},
-              background: "#fff",
-              color: "#1E1E1E",
-              className: "pagination-btn active",
-            })}
-
-            ${CustomBtn({
-              text: "۲",
-              onclick: () => {},
-              background: "#fff",
-              color: "#1E1E1E",
-              className: "pagination-btn",
-            })}
-
-            ${CustomBtn({
-              text: ">",
-              onclick: () => {},
-              background: "#fff",
-              color: "#1E1E1E",
-              className: "pagination-btn",
-            })}
-
-          </div>
+          ${Pagination({
+            totalPages,
+            currentPage,
+            onPageChange: handlePageChange,
+          })}
         </div>
       </div>
     </div>

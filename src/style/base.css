@@ -8,6 +8,11 @@ html,
 body{
      overflow-x: hidden;
 }
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: #059669 #f1f1f1;
+    scrollbar-width: thin;
+}
 
 @font-face {
   font-family: "IranSans";

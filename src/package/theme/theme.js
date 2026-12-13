@@ -1,7 +1,15 @@
 const THEME_KEY = "theme"
 
+const sunIcon = "☀"
+const moonIcon = "☾"
+
 const applyTheme = (theme) => {
     document.documentElement.setAttribute("data-theme" , theme)
+}
+
+export const getThemeIcon = () => {
+    const current = document.documentElement.getAttribute("data-theme")
+    return current === "dark" ? sunIcon : moonIcon
 }
 
 export const applySavedTheme = () => {
@@ -19,7 +27,19 @@ export const toggleTheme = () => {
     const current = document.documentElement.getAttribute("data-theme")
     const next = current === "dark" ? "light" : "dark"
 
-    applyTheme(next)
+    const changeTheme = () => {
+        applyTheme(next)
+
+        document.querySelectorAll(".theme-btn").forEach((btn) => {
+            btn.textContent = getThemeIcon()
+        })
+    }
+
+    if (document.startViewTransition) {
+        document.startViewTransition(changeTheme)
+    } else {
+        changeTheme()
+    }
 
     try{
         localStorage.setItem(THEME_KEY, next)

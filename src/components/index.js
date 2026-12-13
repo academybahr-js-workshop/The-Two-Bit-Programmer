@@ -5,6 +5,7 @@ import { CustomInput } from "./customInput/CustomInput.js";
 import { CustomBtn } from "./customBtn/CustomBtn.js";
 import { IconComp } from "./icon-comp/IconComp.js";
 import { FilterItems } from "./filterItems/FilterItems.js";
+import { Pagination } from "./pagination/Pagination.js";
 
 export {
   AuthLayout,
@@ -13,5 +14,6 @@ export {
   CustomInput,
   CustomBtn,
   IconComp,
-  FilterItems
+  FilterItems,
+  Pagination
 }
