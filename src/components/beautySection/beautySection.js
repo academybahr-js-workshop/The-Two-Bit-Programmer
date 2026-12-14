@@ -1,3 +1,5 @@
+import { html } from "../../package/events/index.js";
+import { useState } from "../../package/state/index.js";
 import { SectionTitleHeader } from "../sectionTitleHeader/sectionTitleHeader.js";
 import { baseSlider } from "../baseSlider/baseSlider.js"
 import { AppSliderItem } from "../../package/slider/AppSlider.js"
@@ -6,30 +8,51 @@ import { beautyProducts } from "../../data/beautyProducts.js";
 
 export const BeautySection = () => {
 
+    const [activeTab, setActiveTab] = useState("همه")
+
     const tabs = ["همه", "آرایشی", "مراقبت پوست", "مراقبت مو", "بهداشت بدن", "عطر و ادکلن"]
 
-    const tabButtons = tabs.map((tab, index) => `
+    const tabButtons = tabs.map((tab) => html`
 
-        <button class="beauty-tab ${index === 0 ? "beauty-tab-active" : ""}">${tab}</button>
+            <button 
+            
+            type="button" 
+            
+            class="beauty-tab ${tab === activeTab ? "beauty-tab-active" : ""}"
+
+            onclick=${() => setActiveTab(tab)}
+
+            > ${tab} </button>
 
     `).join("")
 
 
+    const filteredProducts = activeTab === "همه"
+        ? beautyProducts
+        : beautyProducts.filter((product) => product.category === activeTab)
+
+
 
     const pages = []
-    for (let i = 0; i < beautyProducts.length; i += 8) {
+    for (let i = 0; i < filteredProducts.length; i += 8) {
 
-        pages.push(beautyProducts.slice(i, i + 8))
+        pages.push(filteredProducts.slice(i, i + 8))
     }
 
-     const slides = pages.map((page) => AppSliderItem({
+    const slides = filteredProducts.length > 0
 
-        cardWidth: "100%",
-        children: `<div class="beauty-page">${page.map((product) => ProductCard(product)).join("")} </div>`
+        ? pages.map((page) => AppSliderItem({
 
-    })).join("")
+            cardWidth: "100%",
+            children: `<div class="beauty-page">${page.map((product) => ProductCard(product)).join("")} </div>`
 
+        })).join("")
+        : AppSliderItem({
 
+            cardWidth: "100%",
+            children: `<p class="beauty-empty">محصولی در این دسته وجود ندارد</p>`
+
+        })
 
 
     return `
@@ -49,7 +72,7 @@ export const BeautySection = () => {
 
             sliderName: "beauty",
             children: slides,
-            itemLength: pages.length,
+            itemLength:  Math.max(pages.length, 1),
             moveNumber: 100,
             posChar: "%"
             

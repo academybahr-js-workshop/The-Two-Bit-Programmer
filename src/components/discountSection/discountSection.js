@@ -1,5 +1,5 @@
-import { ProductCardSlider } from "../../components/productCardSlider/productCardSlider.js";
-import { ProductCard } from "../../components/productCard/productCard.js";
+import { ProductCardSlider } from "../productCardSlider/productCardSlider.js";
+import { ProductCard } from "../productCard/productCard.js";
 import { discountProducts } from "../../data/discountProducts.js";
 
 export const DiscountSection = () => {
@@ -8,10 +8,10 @@ export const DiscountSection = () => {
     
         <section class="discount container">
         
-            <div class=discount-box>
+            <div class="discount-box">
 
                 <div class="discount-header">
-                    <span class="discount-title">تخفیف های شگفت انگیز<span>
+                    <span class="discount-title">تخفیف های شگفت انگیز</span>
                 </div>
 
                 ${ProductCardSlider({

@@ -22,6 +22,14 @@
   padding: 18px;
   background: #fff;
   border-radius: 12px;
+  overflow: hidden;
+}
+.products-filter-box.open {
+  height: auto;
+}
+.brand-Filter-Container,
+.category-filter-container {
+  height: 205px;
 }
 .products-filter-title {
   display: flex;
@@ -35,6 +43,7 @@
   color: #f97316;
   font-size: 11px;
   font-weight: normal;
+  cursor: pointer;
 }
 .products-filter-list {
   display: flex;
@@ -153,11 +162,9 @@
   color: #fff !important;
 }
 
-
 /* Responsive */
 
 @media (max-width: 900px) {
-
   .products-content {
     flex-direction: column;
     gap: 20px;
@@ -187,7 +194,6 @@
   }
 }
 @media (max-width: 600px) {
-
   .products-page {
     padding-top: 16px;
     padding-bottom: 20px;
@@ -243,7 +249,6 @@
   }
 }
 @media (max-width: 400px) {
-
   .products-page {
     padding-top: 12px;
     padding-bottom: 16px;
