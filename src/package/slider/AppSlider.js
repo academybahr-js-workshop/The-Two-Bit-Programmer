@@ -1,4 +1,7 @@
+import { InjectStyle } from "../inject-Style/injectStyle.js"
 import { useState } from "../state/index.js"
+
+InjectStyle("src/package/slider/appSlider.css");
 
 export const AppSliderItem = ({children, cardWidth}) => {
     return (`

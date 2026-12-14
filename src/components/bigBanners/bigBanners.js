@@ -1,3 +1,7 @@
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
+
+InjectStyle("src/style/bigBanner.css");
+
 export const Bigbanner = ({image , alt}) => {
     return`
     

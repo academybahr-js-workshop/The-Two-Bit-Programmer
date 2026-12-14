@@ -1,7 +1,7 @@
 import { Layout } from "../../components/layout/layout.js"
 import { HeroSlider } from "../../components/heroSlider/heroSlider.js"
 import { CategoryList } from "../../components/categoryList/categoryList.js"
-import { DiscountSection } from "../../component/discountSection/discountSection.js"
+import { DiscountSection } from "../../components/discountSection/DiscountSection.js"
 import { snackProducts } from "../../data/snackproducts.js"
 import { drinkProducts } from "../../data/drinkProducts.js"
 
@@ -15,9 +15,10 @@ import { BrandList } from "../../components/sectionBrandList/sectionBrandList.js
 
 import { ProductSection } from "../../components/productsection/productSection.js"
 import { Bigbanner } from "../../components/bigBanners/bigBanners.js"
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
 
 
-
+InjectStyle("src/style/discountSection.css")
 
 
 export const LandingPage = () => {

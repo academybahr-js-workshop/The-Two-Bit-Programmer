@@ -1,8 +1,9 @@
 import { html } from "../../package/events/index.js"
 import { useNavigation } from "../../package/router/router.js"
 import { doubleBanners } from "../../data/doubleBanners.js"
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
 
-
+InjectStyle("src/style/doubleBanners.css")
 
 export const DoubleBanner = () => {
 

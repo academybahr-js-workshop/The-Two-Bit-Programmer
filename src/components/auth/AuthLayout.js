@@ -1,7 +1,10 @@
 import { html } from "../../package/events/index.js";
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { useNavigation } from "../../package/router/router.js"
 import { toggleTheme, getThemeIcon } from "../../package/theme/theme.js";
 import { Logo } from "../index.js"
+
+InjectStyle("./src/components/auth/authLayout.css")
 
 export const AuthLayout = ({formChildren, leftText="", rightText="", leftTextOnClick}) => {
   const navigation = useNavigation();

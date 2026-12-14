@@ -2,7 +2,9 @@ import { html } from "../../package/events/index.js";
 import {AppSliderItem } from "../../package/slider/AppSlider.js";
 import { baseSlider } from "../baseSlider/baseSlider.js";
 import { banners } from "../../data/banners.js";
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 
+InjectStyle("src/style/heroSlider.css");
 
 export const HeroSlider = () => {
     const slides = banners.map((banner) => AppSliderItem({
