@@ -1,5 +1,6 @@
 export const cannedProducts = [
     {id:"1" , name:"نام محصول" , image:"./src/assets/images/canned/fish.svg" , description:"توضیحات" , price:0},
+
     {id:"2" , name:"کنسرو ذرت شیرین طبیعت" , image:"./src/assets/images/canned/zorat.svg" , weight:380 , price:84900},
 
     {id:"3" , name:"کنسرو لوبیا چیتی با سس گوجه فرنگی رعنا" , image:"./src/assets/images/canned/lobia.svg" , weight:400 , price:75000},
