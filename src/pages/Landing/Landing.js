@@ -1,7 +1,7 @@
 import { Layout } from "../../components/layout/layout.js"
 import { HeroSlider } from "../../components/heroSlider/heroSlider.js"
 import { CategoryList } from "../../components/categoryList/categoryList.js"
-import { DiscountSection } from "../../component/discountSection/discountSection.js"
+import { DiscountSection } from "../../components/discountSection/discountSection.js"
 import { snackProducts } from "../../data/snackproducts.js"
 import { drinkProducts } from "../../data/drinkProducts.js"
 
