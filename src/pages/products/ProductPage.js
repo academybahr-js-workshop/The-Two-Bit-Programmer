@@ -5,8 +5,11 @@ import { products } from "../../data/product.js";
 import { brands } from "../../data/productPageBrand.js";
 import { categories } from "../../data/productPageCategories.js";
 import { html } from "../../package/events/index.js";
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { scrollToTop } from "../../package/scrollTop.js";
 import { useState } from "../../package/state/index.js";
+
+InjectStyle("./src/pages/products/productPage.css");
 
 const ProductPage = () => {
 

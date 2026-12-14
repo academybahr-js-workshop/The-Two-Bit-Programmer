@@ -15,9 +15,10 @@ import { BrandList } from "../../components/sectionBrandList/sectionBrandList.js
 
 import { ProductSection } from "../../components/productsection/productSection.js"
 import { Bigbanner } from "../../components/bigBanners/bigBanners.js"
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
 
 
-
+InjectStyle("src/style/discountSection.css")
 
 
 export const LandingPage = () => {

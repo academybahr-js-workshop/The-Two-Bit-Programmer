@@ -1,6 +1,9 @@
 import { html } from "../../package/events/index.js"
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { useState } from "../../package/state/index.js";
 import { IconComp } from "../icon-comp/IconComp.js";
+
+InjectStyle("./src/components/customInput/customInput.css")
 
 export const CustomInput = ({containerWidth, type, placeholder, onInput, value, name, leftIcon, rightIcon, checked}) => {
 

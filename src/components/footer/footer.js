@@ -1,6 +1,9 @@
 import { Logo } from "../logo/Logo.js"
 
 import { footerAccessLinks, footerContacts, footerBadges, footerSocials } from "../../data/footer.js"
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
+
+InjectStyle("src/style/footer.css")
 
 export const Footer = () => {
 

@@ -1,6 +1,8 @@
 import { html } from "../../package/events/index.js"
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
 import { AppSlider } from "../../package/slider/AppSlider.js"
 
+InjectStyle("src/style/baseSlider.css");
 
 export const baseSlider = (
     {sliderName,

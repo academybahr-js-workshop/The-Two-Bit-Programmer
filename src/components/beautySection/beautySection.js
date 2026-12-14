@@ -5,6 +5,9 @@ import { baseSlider } from "../baseSlider/baseSlider.js"
 import { AppSliderItem } from "../../package/slider/AppSlider.js"
 import { ProductCard } from "../productCard/productCard.js";
 import { beautyProducts } from "../../data/beautyProducts.js";
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
+
+InjectStyle("src/style/beautySection.css")
 
 export const BeautySection = () => {
 

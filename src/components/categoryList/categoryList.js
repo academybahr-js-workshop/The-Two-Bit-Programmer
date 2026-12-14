@@ -1,5 +1,8 @@
 import { categoryItems } from "../../data/categories.js";
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { SectionTitleHeader } from "../sectionTitleHeader/sectionTitleHeader.js";
+
+InjectStyle("src/style/categoryList.css")
 
 export const CategoryList = () => {
     const categoryCards = categoryItems.map((categoryItem) => `
