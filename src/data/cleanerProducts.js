@@ -13,8 +13,7 @@ export const cleanerProducts = [
 
     {id:"7" , name:"مایع ماشین لباسشویی کامفورت مدل لباس‌های رنگی" , image:"./src/assets/images/cleaner/comfort.svg" , description:"وزن ۲.۷ کیلوگرم" , price:324500},
 
-
-     {id:"8" , name:"نام محصول" , image:"./src/assets/images/cleaner/comfort.svg" , description:"توضیحات" , price:0},
+    {id:"8" , name:"نام محصول" , image:"./src/assets/images/cleaner/comfort.svg" , description:"توضیحات" , price:0},
 
     {id:"9" , name:"مایع لباسشویی پرسیل مدل لاوندر" , image:"./src/assets/images/cleaner/persil.svg" , description:"وزن ۲.۷ کیلوگرم" , price:363910},
 

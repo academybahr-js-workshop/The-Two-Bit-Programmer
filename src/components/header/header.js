@@ -4,9 +4,9 @@ import { menuItems } from "../../data/menu.js"
 import { Logo } from "../index.js"
 
 import { toggleTheme, getThemeIcon } from "../../package/theme/theme.js"
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
 
-
-
+InjectStyle("src/style/header.css")
 
 export const Header = () => {
 

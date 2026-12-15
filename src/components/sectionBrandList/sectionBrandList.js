@@ -1,5 +1,8 @@
 import { SectionTitleHeader } from "../sectionTitleHeader/sectionTitleHeader.js";
 import { brands } from "../../data/sectionBrandList.js";
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
+
+InjectStyle("src/style/sectionBrandList.css")
 
 export const BrandList = () => {
 

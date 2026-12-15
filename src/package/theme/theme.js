@@ -1,3 +1,7 @@
+import { InjectStyle } from "../inject-Style/injectStyle.js"
+
+InjectStyle("src/style/darkMode.css")
+
 const THEME_KEY = "theme"
 
 const sunIcon = "☀"

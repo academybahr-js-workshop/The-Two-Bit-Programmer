@@ -1,5 +1,8 @@
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { ProductCardSlider } from "../productCardSlider/productCardSlider.js";
 import { SectionTitleHeader } from "../sectionTitleHeader/sectionTitleHeader.js";
+
+InjectStyle("src/style/productSection.css")
 
 export const ProductSection = ({
 

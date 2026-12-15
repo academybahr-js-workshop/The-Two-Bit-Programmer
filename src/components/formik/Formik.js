@@ -1,8 +1,11 @@
 import { html } from "../../package/events/index.js"
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
 import { useState } from "../../package/state/index.js"
 import { CustomBtn } from "../customBtn/CustomBtn.js"
 import { CustomInput } from "../index.js"
 import { extractFormData } from "./extractFormData.js"
+
+InjectStyle("./src/components/formik/formik.css")
 
 export const Formik = ({inputData, onSubmit, className, buttonText}) => {
 

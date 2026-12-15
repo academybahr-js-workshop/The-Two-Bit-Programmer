@@ -9,7 +9,6 @@ export const discountProducts = [
 
     {id:"5" , name:"چیپس نمکی چاکلز" , image:"./src/assets/images/shishePakon.svg" , weight:300 , oldPrice:150000 , price:50000},
 
-
     {id:"6" , name:"پودر ماشین لباسشویی سافتن طلایی" , image:"./src/assets/images/podrMachineSoftan.svg" , weight:500 , oldPrice:153600 , price:122880},
 
     {id:"7" , name:"پنیر فتا نیم چرب دوشه هراز" , image:"./src/assets/images/panirFata.svg" , weight:400 , oldPrice:96900 , price:62985},

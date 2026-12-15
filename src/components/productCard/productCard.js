@@ -1,3 +1,7 @@
+import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
+
+InjectStyle("src/style/productCard.css")
+
 export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice,price , color , description}) => {
 
     const discountRate = oldPrice ? Math.round((1 -price / oldPrice) * 100) : 0
