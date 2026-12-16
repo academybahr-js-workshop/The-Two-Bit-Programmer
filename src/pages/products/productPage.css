@@ -158,9 +158,10 @@
 }
 .products-sort {
   border:1px solid #059669;
-  border-radius: 8px;
+  border-radius: 12px;
   background: #fff;
-  padding: 8px 20px;
+  height: 36px;
+  padding: 0 12px;
   font-family: inherit;
   font-size: 11px;
   outline: none;
