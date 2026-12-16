@@ -12,13 +12,15 @@ export const Header = () => {
 
     const navigation = useNavigation()
 
+    const currentPath = location.hash.includes("products") ? "/products" : "/"
+
     const menuListItems = menuItems.map((item) =>
     
         html`
 
             <li class="menu-item">
 
-                <button class="menu-btn"  onclick=${() => navigation(item.path)}>
+                <button class="menu-btn ${currentPath === item.path ? "active" : ""}" onclick=${() => navigation(item.path)}>
                 
                     ${item.icon ? `<img src="${item.icon}" alt="">` : ""}
                     ${item.title}
@@ -29,6 +31,8 @@ export const Header = () => {
 
         `
     ) 
+
+
 
     return html`
     
@@ -80,7 +84,7 @@ export const Header = () => {
                         ☰
                     </button>
 
-                    <ul class="menu"> ${menuListItems} </ul>
+                    <ul class="menu">${menuListItems}</ul>
 
                     <button class="location-btn">
 

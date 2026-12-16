@@ -138,6 +138,13 @@
     
 }
 
+.menu-btn.active::before {
+    content: "◀";
+    color: #009262;
+    font-size: 10px;
+    
+}
+
 .menu-btn > img{
     width: 12px;
 }
