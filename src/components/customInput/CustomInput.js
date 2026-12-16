@@ -5,7 +5,7 @@ import { IconComp } from "../icon-comp/IconComp.js";
 
 InjectStyle("./src/components/customInput/customInput.css")
 
-export const CustomInput = ({containerWidth, type, placeholder, onInput, value, name, leftIcon, rightIcon, checked}) => {
+export const CustomInput = ({containerWidth, type, placeholder, onInput, value, name, leftIcon, rightIcon, checked, min, max}) => {
 
   const [inputPasswordType, setInputPasswordType] = useState("password");
   const [showPasswordFlag, setShowPasswordFlag] = useState(false);
@@ -42,6 +42,8 @@ export const CustomInput = ({containerWidth, type, placeholder, onInput, value, 
           }
         }}
         name="${name}"
+        ${min ? `min="${min}"` : ""}
+        ${max ? `max="${max}"` : ""}
         value="${inputValue}"
         ${checked ? "checked" : ""}
       />

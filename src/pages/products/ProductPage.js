@@ -167,7 +167,9 @@ const ProductPage = () => {
               ${CustomInput({
                 type: "range",
                 name: "products-price",
-                value: 100,
+                value: 60,
+                min: 0,
+                max: 60,
                 onInput: changePrice
               })}
             </div>
@@ -193,6 +195,12 @@ const ProductPage = () => {
                 <option value="discount" ${sortType == "discount" ? "selected" : ""}>پر تخفیف ترین</option>
               </select>
             </div>
+
+            <div class="search-box">
+                  <input type="text" placeholder="جستجوی محصول مورد نظر ...">
+                  <img src="./src/assets/icons/search.png">
+            </div>
+
             <span class="products-result-count">
                 ${filteredProducts.length} محصول
             </span>
