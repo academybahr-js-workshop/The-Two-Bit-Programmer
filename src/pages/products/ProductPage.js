@@ -167,7 +167,9 @@ const ProductPage = () => {
               ${CustomInput({
                 type: "range",
                 name: "products-price",
-                value: 100,
+                value: 60,
+                min: 0,
+                max: 60,
                 onInput: changePrice
               })}
             </div>
