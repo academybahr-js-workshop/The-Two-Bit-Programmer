@@ -49,10 +49,6 @@ export const Header = () => {
                         iconColor: "white"
                     })}
 
-                    <div class="search-box">
-                        <input type="text" placeholder="جستجوی محصول مورد نظر ...">
-                        <img src="./src/assets/icons/search.svg">
-                    </div>
 
                     <div class="header-actions">
 

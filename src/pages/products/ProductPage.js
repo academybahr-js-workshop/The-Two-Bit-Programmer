@@ -195,6 +195,12 @@ const ProductPage = () => {
                 <option value="discount" ${sortType == "discount" ? "selected" : ""}>پر تخفیف ترین</option>
               </select>
             </div>
+
+            <div class="search-box">
+                  <input type="text" placeholder="جستجوی محصول مورد نظر ...">
+                  <img src="./src/assets/icons/search.png">
+            </div>
+
             <span class="products-result-count">
                 ${filteredProducts.length} محصول
             </span>
