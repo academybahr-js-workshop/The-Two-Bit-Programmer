@@ -6,15 +6,15 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  /* margin-bottom: 20px; */
 }
 .logo-image {
   width: 35px;
   height: 35px;
 }
 .logo-text {
-  font-size: 25px;
-  font-weight: 400;
+  margin-top: 8px;
+  font-size: 23px;
+  font-weight: 500;
   color: #047857;
   font-family: "IranSans";
 }
