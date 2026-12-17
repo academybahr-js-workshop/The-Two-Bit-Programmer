@@ -44,7 +44,7 @@ export const Header = () => {
 
                     ${Logo({
                         onClick: () => {navigation("/")},
-                        text: "نام برند",
+                        text: "TwoBitProgrammer",
                         textColor: "white",
                         iconColor: "white"
                     })}
