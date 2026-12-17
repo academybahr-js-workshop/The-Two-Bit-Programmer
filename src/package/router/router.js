@@ -18,6 +18,7 @@ export const getPathName = () => {
     let pathName = window.location.hash
 
     pathName = pathName.slice(4, pathName.length)
+    pathName = pathName.split("?")[0];
 
     return pathName
 }
@@ -82,3 +83,62 @@ export const useNavigation = () => {
 export const updateLocale = () => {
 
 }
+
+export const useSearchParams = () => {
+    const getCurrentParams = () => {
+        const hash = window.location.hash;
+        const [route, queryString = ""] = hash.split("?");
+
+        // console.log(hash.split("?"))
+
+        // console.log("queryString ==>", queryString)
+        
+        return {
+            route,
+            params: new URLSearchParams(queryString)
+        };
+    };
+
+    const set = (name, value) => {
+        const { route, params } = getCurrentParams();
+
+        const getParam = params.get(name);
+
+        if (!getParam) {
+            params.set(name, value);
+        }
+        else if (getParam !== value) {
+            params.set(name, value);
+        }
+
+        history.replaceState(
+            null,
+            "",
+            `${window.location.pathname}${window.location.search}${route}?${params.toString()}`
+        );
+    };
+
+
+    const remove = (name) => {
+        const { route, params } = getCurrentParams();
+
+        params.delete(name);
+
+        history.replaceState(
+            null,
+            "",
+            `${window.location.pathname}${window.location.search}${route}${params.toString() ? `?${params.toString()}` : ""}`
+        );
+    };
+
+
+    const get = (name) => {
+        return getCurrentParams().params.get(name);
+    };
+
+    const getAll = (name) => {
+        return getCurrentParams().params.getAll(name);
+    };
+
+    return { set, get, getAll, delete: remove };
+};

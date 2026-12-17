@@ -8,13 +8,27 @@ import { html } from "../../package/events/index.js";
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { scrollToTop } from "../../package/scrollTop.js";
 import { useState } from "../../package/state/index.js";
+import { useSearchParams } from "../../package/router/router.js";
 
 InjectStyle("./src/pages/products/productPage.css");
 
 const ProductPage = () => {
 
-  const [selectedCategories, setSelectedCategories] = useState([]);
-  const [selectedBrands, setSelectedBrands] = useState([]);
+  const searchParams = useSearchParams();
+  const savedCategories = searchParams.get("category") || "";
+  const savedBrands = searchParams.get("brand") || "";
+
+  const [selectedCategories, setSelectedCategories] = useState(
+    categories
+      .filter((item) => savedCategories.split("،").includes(item.name))
+      .map((item) => item.id)
+  );
+
+  const [selectedBrands, setSelectedBrands] = useState(
+    brands
+      .filter((item) => savedBrands.split("،").includes(item.name))
+      .map((item) => item.id)
+  );
   const [priceValue, setPriceValue] = useState(60);
   const [sortType, setSortType] = useState("newest");
   
@@ -29,21 +43,56 @@ const ProductPage = () => {
     scrollToTop();
   };
   
-  // Filter
   const changeCategory = (id, isChecked) => {
-    isChecked ?
-      setSelectedCategories([...selectedCategories, id]) :
-      setSelectedCategories(selectedCategories.filter((item) => item != id));
 
-    setCurrentPage(1);
-  }
-  const changeBrand = (id, isChecked) => {
-    isChecked ?
-      setSelectedBrands([...selectedBrands, id]) :
-      setSelectedBrands(selectedBrands.filter((item) => item !== id))
+    const updatedCategories = isChecked
+      ? [...selectedCategories, id]
+      : selectedCategories.filter((item) => item != id);
+
+    setSelectedCategories(updatedCategories);
+
+    const categoryNames = updatedCategories.map((id) => {
+    const category = categories.find((item) => item.id == id);
+
+      return category?.name;
+    });
+
+    const filteredCategoryNames = categoryNames.filter((name) => name);
+
+    if (filteredCategoryNames.length > 0) {
+      searchParams.set("category", filteredCategoryNames.join(" "));
+    } else {
+      searchParams.delete("category");
+    }
 
     setCurrentPage(1);
   };
+
+  const changeBrand = (id, isChecked) => {
+
+    const updatedBrands = isChecked
+      ? [...selectedBrands, id]
+      : selectedBrands.filter((item) => item !== id);
+
+    setSelectedBrands(updatedBrands);
+
+    const brandNames = updatedBrands.map((id) => {
+    const brand = brands.find((item) => item.id == id);
+
+      return brand?.name;
+    });
+
+    const filteredbrandNames = brandNames.filter((name) => name);
+
+    if (filteredbrandNames.length > 0) {
+      searchParams.set("brand", filteredbrandNames.join(" "));
+    } else {
+      searchParams.delete("brand");
+    }
+
+    setCurrentPage(1);
+  };
+
   const changePrice = (value) => {
     setPriceValue(Number(value));
     setCurrentPage(1);
@@ -62,7 +111,6 @@ const ProductPage = () => {
     );
   });
 
-  // Sorting-section
   const changeSort = (event) => {
     setSortType(event.target.value);
     setCurrentPage(1);
@@ -89,7 +137,6 @@ const ProductPage = () => {
       startIndex + itemsPerPage
   );
 
-  // Create product card
   const productCards = displayedProducts.map((product) => {
     const oldPrice = product.discount
       ? Math.round(product.price / (1 - product.discount / 100))
