@@ -120,6 +120,9 @@
     background: #2a2a2a;
     border-color: #333;
 }
+:root[data-theme="dark"] .products-sidebar.modal-open{
+    background: #474747;
+}
 
 ::view-transition-old(root),
 ::view-transition-new(root) {

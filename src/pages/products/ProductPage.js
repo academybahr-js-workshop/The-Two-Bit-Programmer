@@ -38,6 +38,8 @@ const ProductPage = () => {
   const [showAllBrands, setShowAllBrands] = useState(false);
   const [showAllCategories, setShowAllCategories] = useState(false);
 
+  const [showFilterModal, setShowFilterModal] = useState(false);
+
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
     scrollToTop();
@@ -171,7 +173,11 @@ const ProductPage = () => {
 
       <div class="products-content">
 
-        <div class="products-sidebar">
+        <div class="filter-overlay ${showFilterModal ? "modal-open" : ""}" onclick=${() => setShowFilterModal(false)}></div>
+
+        <div class="products-sidebar ${showFilterModal ? "modal-open" : ""}">
+
+          <button class="filter-close-btn" onclick=${() => setShowFilterModal(false)}>✕</button>
 
           <div class="products-filter-box category-filter-container ${showAllCategories ? "open" : ""}">
             <div class="products-filter-title">
@@ -242,6 +248,10 @@ const ProductPage = () => {
                 <option value="discount" ${sortType == "discount" ? "selected" : ""}>پر تخفیف ترین</option>
               </select>
             </div>
+
+            <button class="filter-open-btn" onclick=${() => setShowFilterModal(true)}>
+              فیلتر
+            </button>
 
             <div class="search-box">
                   <input type="text" placeholder="جستجوی محصول مورد نظر ...">
