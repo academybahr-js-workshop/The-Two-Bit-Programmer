@@ -1,4 +1,4 @@
-import { CustomInput, FilterItems, Pagination } from "../../components/index.js";
+import { CustomInput, FilterItems, Pagination, CustomBtn } from "../../components/index.js";
 import { Layout } from "../../components/layout/layout.js";
 import { ProductCard } from "../../components/productCard/productCard.js";
 import { products } from "../../data/product.js";
@@ -20,13 +20,13 @@ const ProductPage = () => {
 
   const [selectedCategories, setSelectedCategories] = useState(
     categories
-      .filter((item) => savedCategories.split("،").includes(item.name))
+      .filter((item) => savedCategories.split(",").includes(item.name))
       .map((item) => item.id)
   );
 
   const [selectedBrands, setSelectedBrands] = useState(
     brands
-      .filter((item) => savedBrands.split("،").includes(item.name))
+      .filter((item) => savedBrands.split(",").includes(item.name))
       .map((item) => item.id)
   );
   const [priceValue, setPriceValue] = useState(60);
@@ -62,7 +62,7 @@ const ProductPage = () => {
     const filteredCategoryNames = categoryNames.filter((name) => name);
 
     if (filteredCategoryNames.length > 0) {
-      searchParams.set("category", filteredCategoryNames.join(" "));
+      searchParams.set("category", filteredCategoryNames.join(","));
     } else {
       searchParams.delete("category");
     }
@@ -87,7 +87,7 @@ const ProductPage = () => {
     const filteredbrandNames = brandNames.filter((name) => name);
 
     if (filteredbrandNames.length > 0) {
-      searchParams.set("brand", filteredbrandNames.join(" "));
+      searchParams.set("brand", filteredbrandNames.join(","));
     } else {
       searchParams.delete("brand");
     }
@@ -99,6 +99,21 @@ const ProductPage = () => {
     setPriceValue(Number(value));
     setCurrentPage(1);
   };
+
+  const clearFilters = () => {
+    setSelectedCategories([]);
+    setSelectedBrands([]);
+    setPriceValue(60);
+    setCurrentPage(1);
+
+    searchParams.delete("category");
+    searchParams.delete("brand");
+
+    const priceInput = document.querySelector('input[name="products-price"]');
+      if (priceInput) {
+        priceInput.value = 60;
+      }
+    }
 
   const maxPrice = priceValue * 10000;
 
@@ -179,6 +194,14 @@ const ProductPage = () => {
 
           <button class="filter-close-btn" onclick=${() => setShowFilterModal(false)}>✕</button>
 
+          ${CustomBtn({
+            text: "حذف همه فیلترها",
+            className: "btn btn-inactive clear-filter-btn",
+            background: "transparent",
+            color: "#059669",
+            onclick: clearFilters
+          })}
+
           <div class="products-filter-box category-filter-container ${showAllCategories ? "open" : ""}">
             <div class="products-filter-title">
               <span>دسته بندی</span>
@@ -220,7 +243,7 @@ const ProductPage = () => {
               ${CustomInput({
                 type: "range",
                 name: "products-price",
-                value: 60,
+                value: priceValue,
                 min: 0,
                 max: 60,
                 onInput: changePrice
