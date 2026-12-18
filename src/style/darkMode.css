@@ -23,7 +23,8 @@
 :root[data-theme="dark"] .header-bottom {
     background: #1e1e1e;
     
-}:root[data-theme="dark"] .menu-btn {
+}
+:root[data-theme="dark"] .menu-btn {
     color: #fff;
 }
 
