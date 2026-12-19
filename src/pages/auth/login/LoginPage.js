@@ -1,14 +1,13 @@
 import { AuthLayout, CustomInput, Formik } from "../../../components/index.js";
 import { useNavigation } from "../../../package/router/router.js";
 import { loginApiHandler } from "../../../services/api/auth.api.js";
+import { toast } from "../../../package/toast/toast.js";
 
 const LoginPage = () => {
 
   const navigation = useNavigation();
 
   const submitHandler = (formData) => {
-    console.log("formData =>", formData);
-
     loginApiHandler(formData);
   }
 

@@ -48,7 +48,6 @@ export const loginApiHandler = (data) => {
 
   } else {
     error("کاربری با این مشخصات وجود ندارد لطفا ابتدا ثبت نام کنید🙄");
-    navigation("/auth/register");
   }
 
 }
