@@ -8,6 +8,7 @@ import { html } from "../../package/events/index.js";
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { scrollToTop } from "../../package/scrollTop.js";
 import { useState } from "../../package/state/index.js";
+import { SearchBox } from "../../components/searchBox/searchBox.js";
 
 InjectStyle("./src/pages/products/productPage.css");
 
@@ -17,6 +18,8 @@ const ProductPage = () => {
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [priceValue, setPriceValue] = useState(60);
   const [sortType, setSortType] = useState("newest");
+
+  const [searchText , setSearchText] = useState("");
   
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
@@ -44,6 +47,12 @@ const ProductPage = () => {
 
     setCurrentPage(1);
   };
+
+  const changeSearch = (value) =>{
+    setSearchText(value);
+    setCurrentPage(1);
+  }
+
   const changePrice = (value) => {
     setPriceValue(Number(value));
     setCurrentPage(1);
@@ -51,14 +60,23 @@ const ProductPage = () => {
 
   const maxPrice = priceValue * 10000;
 
+
+  const matcheSearch = (product) => {
+
+    return product.name.toLowerCase().includes(searchText.trim().toLowerCase());
+  }
+
   const filteredProducts = products.filter((product) => {
+
     const noCategorySelected = selectedCategories.length == 0;
     const noBrandSelected = selectedBrands.length == 0;
 
     return (
       (noCategorySelected || selectedCategories.includes(product.categoryId)) &&
       (noBrandSelected || selectedBrands.includes(product.brandId)) &&
-      product.price < maxPrice
+      product.price < maxPrice &&
+      matcheSearch(product)
+
     );
   });
 
@@ -196,10 +214,7 @@ const ProductPage = () => {
               </select>
             </div>
 
-            <div class="search-box">
-                  <input type="text" placeholder="جستجوی محصول مورد نظر ...">
-                  <img src="./src/assets/icons/search.png">
-            </div>
+              ${SearchBox({ value:searchText, textInput: changeSearch})}
 
             <span class="products-result-count">
                 ${filteredProducts.length} محصول
