@@ -52,7 +52,7 @@
 }
 
 :root[data-theme="dark"] .category-count {
-    color: #a0a0a0;
+    color: #bdbaba;
 }
 
 
@@ -73,7 +73,8 @@
 }
 
 :root[data-theme="dark"] .product-card-add-btn {
-    background: #1f3a2d;
+    /* background: #1f3a2d; */
+    background: #d1fae5;
 }
 
 :root[data-theme="dark"] .beauty-tab {
