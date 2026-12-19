@@ -82,12 +82,10 @@ export const Header = () => {
 
                     <ul class="menu">${menuListItems}</ul>
 
-                    <button class="location-btn">
-
-                        <img src="./src/assets/icons/location.svg">
-                        <span>انتخاب موقعیت مکانی</span>
-                    
-                    </button>
+                   <select id="selectLang"> 
+                    <option class="optionLang" value="en">English</option>
+                    <option class="optionLang" value="fa">Persian</option>
+                   </select>
                 
                 </div>
             
