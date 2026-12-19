@@ -293,10 +293,7 @@ const ProductPage = () => {
               فیلتر
             </button>
 
-            <div class="search-box">
-                  <input type="text" placeholder="جستجوی محصول مورد نظر ...">
-                  <img src="./src/assets/icons/search.png">
-            </div>
+           
               ${SearchBox({ value:searchText, textInput: changeSearch})}
 
             <span class="products-result-count">
