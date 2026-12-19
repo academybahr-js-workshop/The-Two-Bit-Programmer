@@ -120,7 +120,53 @@
     color: #000;
 }
 
-.location-btn{
+#selectLang{
+    border: 2px solid #059669;
+    border-radius: 8px;
+    outline: none;
+    padding: 6px 12px;
+    margin-left: 35px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    background: transparent;
+}
+
+#selectLang option{
+    background-color: #fff;
+    color: #333;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#selectLang,
+#selectLang::picker(select) {
+    appearance: base-select;
+}
+
+#selectLang::picker(select) {
+    border: 1px solid #059669;
+    border-radius: 8px;
+    background: #fff;
+    padding: 4px;
+}
+
+#selectLang option{
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+#selectLang option:hover{
+    background-color:#d1fae5;
+}
+
+
+
+
+
+/* .location-btn{
     border: 1px solid #059669;
     border-radius: 12px;
     display: flex;
@@ -137,11 +183,9 @@
     margin-left: 35px;
     text-indent: 8px;
     cursor: pointer;
-}
+} */
 
-.location-btn > img{
-    width: 18px;
-}
+
 
 /* Hamburger Menu */
 
