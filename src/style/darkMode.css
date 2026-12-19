@@ -27,6 +27,17 @@
     color: #fff;
 }
 
+:root[data-theme="dark"] .menu-item:first-child > .menu-btn {
+    color: #fff;
+}
+
+:root[data-theme="dark"] #selectLang{
+    color: #fff;
+    font-weight: 500;
+}
+
+
+
 :root[data-theme="dark"] .section-title-label,
 :root[data-theme="dark"] .section-title-text {
     color: #fff;
@@ -145,6 +156,7 @@
 :root[data-theme="dark"] {
     scrollbar-color: #059669 #1e1e1e;
 }
+
 
 @keyframes theme-to-dark {
     from {
