@@ -143,6 +143,11 @@ const ProductPage = () => {
 
   const maxPrice = priceValue * 10000;
 
+  const hasFilter = 
+    selectedCategories.length > 0 ||
+    selectedBrands.length > 0 ||
+    priceValue < 60;
+
 
   const matcheSearch = (product) => {
 
@@ -229,13 +234,13 @@ const ProductPage = () => {
 
           <button class="filter-close-btn" onclick=${() => setShowFilterModal(false)}>✕</button>
 
-          ${CustomBtn({
+          ${hasFilter ? CustomBtn({
             text: "حذف همه فیلترها",
             className: "btn btn-inactive clear-filter-btn",
             background: "transparent",
             color: "#059669",
             onclick: clearFilters
-          })}
+          }) : ""}
 
           <div class="products-filter-box category-filter-container ${showAllCategories ? "open" : ""}">
             <div class="products-filter-title">
