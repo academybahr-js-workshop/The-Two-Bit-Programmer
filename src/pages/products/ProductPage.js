@@ -31,7 +31,11 @@ const ProductPage = () => {
       .filter((item) => savedBrands.split(",").includes(item.name))
       .map((item) => item.id)
   );
-  const [priceValue, setPriceValue] = useState(60);
+
+  const prices = products.map((product) => product.price)
+  const highestPrice = Math.max(...prices);
+  const maxRange = Math.floor(highestPrice / 10000) + 1;
+  const [priceValue, setPriceValue] = useState(maxRange);
   const [sortType, setSortType] = useState("newest");
 
   const [searchText , setSearchText] = useState(searchParams.get("search") || "");
@@ -112,7 +116,7 @@ const ProductPage = () => {
   const clearFilters = () => {
     setSelectedCategories([]);
     setSelectedBrands([]);
-    setPriceValue(60);
+    setPriceValue(maxRange);
     setCurrentPage(1);
 
     searchParams.delete("category");
@@ -120,7 +124,7 @@ const ProductPage = () => {
 
     const priceInput = document.querySelector('input[name="products-price"]');
       if (priceInput) {
-        priceInput.value = 60;
+        priceInput.value = maxPrice;
       }
     }
 
@@ -146,7 +150,7 @@ const ProductPage = () => {
   const hasFilter = 
     selectedCategories.length > 0 ||
     selectedBrands.length > 0 ||
-    priceValue < 60;
+    priceValue < maxRange;
 
 
   const matcheSearch = (product) => {
@@ -234,13 +238,13 @@ const ProductPage = () => {
 
           <button class="filter-close-btn" onclick=${() => setShowFilterModal(false)}>✕</button>
 
-          ${hasFilter ? CustomBtn({
+          ${CustomBtn({
             text: "حذف همه فیلترها",
-            className: "btn btn-inactive clear-filter-btn",
+            className: `btn btn-inactive clear-filter-btn ${hasFilter ? "" : "hide-btn"}`,
             background: "transparent",
             color: "#059669",
             onclick: clearFilters
-          }) : ""}
+          })}
 
           <div class="products-filter-box category-filter-container ${showAllCategories ? "open" : ""}">
             <div class="products-filter-title">
@@ -285,7 +289,7 @@ const ProductPage = () => {
                 name: "products-price",
                 value: priceValue,
                 min: 0,
-                max: 60,
+                max: maxRange,
                 onInput: changePrice
               })}
             </div>
