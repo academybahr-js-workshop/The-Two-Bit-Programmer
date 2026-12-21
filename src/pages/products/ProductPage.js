@@ -10,6 +10,7 @@ import { scrollToTop } from "../../package/scrollTop.js";
 import { useState } from "../../package/state/index.js";
 import { useSearchParams } from "../../package/router/router.js";
 import { SearchBox } from "../../components/searchBox/searchBox.js";
+import { toast } from "../../package/toast/toast.js";
 
 InjectStyle("./src/pages/products/productPage.css");
 
@@ -33,7 +34,7 @@ const ProductPage = () => {
   const [priceValue, setPriceValue] = useState(60);
   const [sortType, setSortType] = useState("newest");
 
-  const [searchText , setSearchText] = useState("");
+  const [searchText , setSearchText] = useState(searchParams.get("search") || "");
   
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
@@ -121,6 +122,23 @@ const ProductPage = () => {
       if (priceInput) {
         priceInput.value = 60;
       }
+    }
+
+    const copyLink = () => {
+      const params = new URLSearchParams();
+      const category = searchParams.get("category");
+      const brand = searchParams.get("brand");
+
+      if (category) params.set("category", category);
+      if (brand) params.set("brand", brand);
+      if (searchText) params.set("search", searchText);
+
+      const link = window.location.href.split("?")[0] + "?" + params.toString();
+      
+      navigator.clipboard.writeText(link)
+        .then(() => toast().success("لینک با موفقیت کپی شد"))
+        .catch(() => toast().error("کپی لینک انجام نشد"))
+        
     }
 
   const maxPrice = priceValue * 10000;
@@ -295,6 +313,14 @@ const ProductPage = () => {
 
            
               ${SearchBox({ value:searchText, textInput: changeSearch})}
+
+              ${CustomBtn({
+                text: "کپی",
+                className: "btn btn-inactive copy-btn",
+                background: "transparent",
+                color: "#059669",
+                onclick: copyLink
+              })}
 
             <span class="products-result-count">
                 ${filteredProducts.length} محصول

@@ -208,9 +208,16 @@
   font-weight: 700;
   transition: all 0.4s;
 }
-.clear-filter-btn:hover {
+.clear-filter-btn:hover,
+.btn.copy-btn:hover {
   background-color: #059669 !important;
   color: #fff !important;
+}
+.btn.copy-btn {
+  height: 38px;
+  padding-block: 0;
+  border-radius: 12px;
+  transition: all 0.4s;
 }
 
 @media (max-width: 900px) {
