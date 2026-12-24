@@ -15,9 +15,11 @@ export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price 
     const openDetailPage = () => {
 
         if(!detailCategory) return
+
+        const params = new URLSearchParams({name})
         
         const navigation = useNavigation()
-        navigation(`/product/${detailCategory}/detail/${id}`)
+        navigation(`/product/${detailCategory}/detail?${params.toString()}`)
         scrollToTop()
     }
 
