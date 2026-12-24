@@ -9,6 +9,7 @@ import { drinkProducts } from "../../data/drinkProducts.js";
 import { cleanerProducts } from "../../data/cleanerProducts.js";
 import { cannedProducts } from "../../data/cannedProducts.js";
 import { beautyProducts } from "../../data/beautyProducts.js";
+import { useSearchParams } from "../../package/router/router.js";
 
 
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
@@ -17,8 +18,11 @@ InjectStyle("src/style/productSection.css")
 
 export const DetailPage = ({category,id}) => {
 
-    const product = products.find((item) => item.id === Number(id))
-    console.log(product)
+    const searchParams = useSearchParams()
+    const name = searchParams.get("name")
+
+    const product = products.find((item) => item.name === name)
+
 
     if(!product){
         return Layout(`<p>محصولی یافت</p>`)
