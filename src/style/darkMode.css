@@ -137,6 +137,30 @@
     background: #474747;
 }
 
+:root[data-theme="dark"] .add-count div{
+    color: #fff;
+}
+
+:root[data-theme="dark"] .detail-card{
+    background: #1e1e1e;
+}
+
+:root[data-theme="dark"] .detail-name{
+    color: #fff;
+}
+
+:root[data-theme="dark"] .detail-price{
+    color: #fff;
+}
+
+:root[data-theme="dark"] .detail-description{
+    color: #fff;
+}
+
+:root[data-theme="dark"] .detail-price p{
+    color: #fff;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
