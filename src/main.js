@@ -1,9 +1,10 @@
 import { createBrowserRouter, useNavigation } from "./package/router/router.js";
-import LoginPage from "./pages/auth/login/LoginPage.js";
-import { ProductPage, RegisterPage } from "./pages/index.js";
+import  LoginPage from "./pages/auth/login/LoginPage.js";
+import { ProductPage, RegisterPage , DetailPage } from "./pages/index.js";
 import { LandingPage } from "./pages/Landing/Landing.js";
 import { createDataBase } from "./services/store.js";
 import { applySavedTheme } from "./package/theme/theme.js";
+
 
 // const navigation = useNavigation()
 const navigation = useNavigation();
@@ -22,4 +23,6 @@ createBrowserRouter([
   { path: "/auth/login", element: () => LoginPage()},
   { path: "/auth/register", element: () => RegisterPage()},
   { path: "/products", element: () => ProductPage()},
+  { path: "/product/:category/detail/:id" , element: (address) => DetailPage(address)},
+
 ])

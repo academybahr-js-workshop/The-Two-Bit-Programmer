@@ -23,6 +23,17 @@ export const getPathName = () => {
     return pathName
 }
 
+const getDetailAddress = (pathName) => {
+    const parts = pathName.split("/")
+
+    if(parts[1] === "product" && parts[3] === "detail"){
+        return {category: parts[2] , id: parts[4]}
+    }
+    
+
+    return null
+}
+
 
 export const createBrowserRouter = (routData) => {
     initialRoutData = routData
@@ -37,7 +48,6 @@ export const rebuildWebPages = () => {
     ///// reset state index
     resetStateIndex()
 
-    ///// clearHandlers
     clearHandlers()
     
     const pathName = getPathName()
@@ -45,11 +55,19 @@ export const rebuildWebPages = () => {
     const rootElement = document.getElementById("root")
     rootElement.innerHTML = ""
 
+    const address = getDetailAddress(pathName)
+
+
     initialRoutData.forEach((rout) => {
         if (rout.path == pathName) {
             rootElement.innerHTML = rout.element()
             // rootElement.innerHTML = renderComponent("", rout.element())
         }
+
+        if(address && rout.path == "/product/:category/detail/:id"){
+            rootElement.innerHTML = rout.element(address)
+        }
+        
     })
 }
 
