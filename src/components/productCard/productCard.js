@@ -1,14 +1,31 @@
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
+import { html } from "../../package/events/index.js"
+import { useNavigation } from "../../package/router/router.js"
+import { scrollToTop } from "../../package/scrollTop.js"
+import { DetailPage } from "../../pages/index.js"
 
 InjectStyle("src/style/productCard.css")
 
-export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice,price , color , description}) => {
+export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price , color , description , id , detailCategory}) => {
+
 
     const discountRate = oldPrice ? Math.round((1 -price / oldPrice) * 100) : 0
 
-    return `
+
+    const openDetailPage = () => {
+
+        if(!detailCategory) return
+
+        const params = new URLSearchParams({name})
+        
+        const navigation = useNavigation()
+        navigation(`/product/${detailCategory}/detail?${params.toString()}`)
+        scrollToTop()
+    }
+
+    return html`
     
-        <div class="product-card">
+        <div class="product-card" onclick=${openDetailPage}>
         
             ${oldPrice ? `<span class="product-card-badge"> ${discountRate.toLocaleString("fa-IR")} ٪ </span>` : ""}
 
