@@ -2,20 +2,77 @@
   width: 100%;
   display: flex;
   gap: 20px;
-  padding: 60px 30px 20px
+  padding: 60px 30px 20px;
 }
 .basket-products {
   flex: 1;
   background-color: #fff;
   border-radius: 12px;
   padding: 15px 22px;
+  max-height: 300px;
+  overflow: auto;
+}
+.basket-products .product-item {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ededed;
+  gap: 20px;
+  position: relative;
+  margin-top: 10px;
+}
+.product-item > .product-image {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.product-item > .product-image > img {
+  width: 100%;
+  height: 100%;
+}
+.product-item > .product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.product-info h3 {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.product-info p {
+  font-size: 11px;
+  color: #777;
+}
+.product-item .left-side {
+  height: 80%;
+}
+.product-item .product-price {
+  width: 90px;
+  text-align: left;
+  font-size: 12px;
+}
+.product-item .delete-btn {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 29px;
+  height: 29px;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
 }
 .order-summary {
   width: 280px;
   background-color: white;
   border-radius: 12px;
   padding: 25px 22px 18px;
-  font-family: "IranSans";
+  font-family: inherit;
 }
 .summary-row {
   display: flex;
