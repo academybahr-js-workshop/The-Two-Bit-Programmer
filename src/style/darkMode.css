@@ -105,17 +105,20 @@
     background: #1e1e1e;
 }
 
-:root[data-theme="dark"] .products-filter-box {
+:root[data-theme="dark"] .products-filter-box,
+:root[data-theme="dark"] .basket-products {
     background: #1e1e1e;
     color: #fff;
 }
 
 :root[data-theme="dark"] .products-filter-item span,
-:root[data-theme="dark"] .product-card-description {
+:root[data-theme="dark"] .product-card-description,
+:root[data-theme="dark"] .product-info p {
     color: #fff;
 }
 
-:root[data-theme="dark"] .footer-top {
+:root[data-theme="dark"] .footer-top,
+:root[data-theme="dark"] .order-summary {
     background: #1e1e1e; 
 }
 :root[data-theme="dark"] .footer-bottom {
