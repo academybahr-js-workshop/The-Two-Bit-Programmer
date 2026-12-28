@@ -11,4 +11,10 @@ export const snackProducts = [
 
     {id:"6" , name:"سوپر چیپس نمکی مزمز" , image:"./src/assets/images/snack/superChipsMazMaz.svg" , weight:65 , price:40000},
 
+    {id:"7" , name:"اسنک موتوری پنیری چی توز" , image:"./src/assets/images/snack/pofakChitoz.svg" , weight:65 , price:25000},
+
+    {id:"8" , name:"چیپس نمکی چاکلز" , image:"./src/assets/images/snack/chipsChacels.svg" , weight:65 , price:150000},
+
+    {id:"9" , name:"سوپر چیپس نمکی مزمز" , image:"./src/assets/images/snack/superChipsMazMaz.svg" , weight:65 , price:40000},
+
 ]

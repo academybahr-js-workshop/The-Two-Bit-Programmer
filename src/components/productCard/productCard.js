@@ -14,7 +14,7 @@ export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price 
 
     const openDetailPage = () => {
 
-        if(!detailCategory) return
+        // if(!detailCategory) return
 
         const params = new URLSearchParams({name})
         
