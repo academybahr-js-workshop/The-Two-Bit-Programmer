@@ -3,11 +3,12 @@ import { html } from "../../package/events/index.js"
 import { useNavigation } from "../../package/router/router.js"
 import { scrollToTop } from "../../package/scrollTop.js"
 import { DetailPage } from "../../pages/index.js"
+import { addToBasketApiHandler } from "../../services/api/basket.api.js"
 import { useGetLocale , useTranslations } from "../../package/i18n/index.js"
 
 InjectStyle("src/style/productCard.css")
 
-export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price , color , description , id , detailCategory , translationKey , title}) => {
+export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price , color , description , detailCategory, id, product, translationKey , title}) => {
 
     const t = useTranslations("product")
     const currentLocale = useGetLocale()
@@ -49,7 +50,17 @@ export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price 
 
             <div class="product-card-bottom">
             
-                <button class="product-card-add-btn">
+                <button
+                    class="product-card-add-btn"
+                    onclick=${(event) => {
+                        event.stopPropagation();
+
+                        addToBasketApiHandler({
+                            ...product,
+                            oldPrice: oldPrice
+                        });
+                    }}
+                >
                     <img src="./src/assets/icons/shoppingBasketGreen.svg">
                     <span>${t("addToCart")}</span>
                 </button>

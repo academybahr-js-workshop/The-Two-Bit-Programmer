@@ -9,7 +9,8 @@
 :root[data-theme="dark"] .auth-layout-card {
     background: #1c1c1c;
 }
-:root[data-theme="dark"] .auth-pages-form-controller {
+:root[data-theme="dark"] .auth-pages-form-controller,
+:root[data-theme="dark"] .user-dropdown {
     background: #000000;
 }
 
@@ -24,7 +25,8 @@
     background: #1e1e1e;
     
 }
-:root[data-theme="dark"] .menu-btn {
+:root[data-theme="dark"] .menu-btn,
+:root[data-theme="dark"] .user-email {
     color: #fff;
 }
 

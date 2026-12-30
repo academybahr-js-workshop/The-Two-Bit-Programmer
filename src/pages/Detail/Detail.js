@@ -10,6 +10,7 @@ import { cleanerProducts } from "../../data/cleanerProducts.js";
 import { cannedProducts } from "../../data/cannedProducts.js";
 import { beautyProducts } from "../../data/beautyProducts.js";
 import { useSearchParams } from "../../package/router/router.js";
+import { addToBasketApiHandler } from "../../services/api/basket.api.js";
 
 import { useTranslations , useGetLocale } from "../../package/i18n/index.js";
 
@@ -84,8 +85,20 @@ export const DetailPage = ({category,id}) => {
                         </div>
 
                         <div class="add-buttons"> 
-                            <button class="sabadKharid btn"> ${t("addToCart")} </button>
-                            <button class="alanbekharid btn"> ${t("buyNow")} </button>
+                            <button
+                                class="sabadKharid btn"
+                                onclick=${() => {
+                                    if (count === 0) return;
+
+                                    addToBasketApiHandler({
+                                        ...product,
+                                        quantity: count
+                                    });
+                                }}
+                            >
+                              ${t("addToCart")}
+                            </button>
+                            <button class="alanbekharid btn">${t("buyNow")}</button>
                         </div>
                     </div>
 

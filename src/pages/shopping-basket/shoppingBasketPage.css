@@ -67,6 +67,9 @@
   align-items: center;
   cursor: pointer;
 }
+.delete-btn img {
+  pointer-events: none;
+}
 .order-summary {
   width: 280px;
   background-color: white;
