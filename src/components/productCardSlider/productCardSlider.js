@@ -10,12 +10,16 @@ export const ProductCardSlider = ({
     sliderName,
     visibleCount,
     cardWidth = 200,
-    viewGap = 18
+    viewGap = 18,
+    translationKey
 }) => {
 
     const slides = products.map((product) => AppSliderItem({
         cardWidth: `${cardWidth}px`,
-        children: ProductCard(product)
+        children: ProductCard({
+            ...product,
+            translationKey
+        })
     }))
 
     const itemLength = ((products.length - visibleCount) * (cardWidth + viewGap)) / 100 + 1

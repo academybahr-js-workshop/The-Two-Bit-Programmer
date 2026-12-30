@@ -1,4 +1,5 @@
 import { CustomBtn } from "../customBtn/CustomBtn.js";
+import { useGetLocale } from "../../package/i18n/index.js";
 
 export const Pagination = ({ totalPages, currentPage, onPageChange }) => {
   if (totalPages <= 1) return "";
@@ -7,7 +8,7 @@ export const Pagination = ({ totalPages, currentPage, onPageChange }) => {
 
   for (let i = 1; i <= totalPages; i++) {
     pageButtons += CustomBtn({
-      text: i.toLocaleString("fa-IR"),
+      text: i.toLocaleString(useGetLocale() === "fa" ? "fa-IR" : "en-US"),
       onclick: () => onPageChange(i),
       background: "#fff",
       color: "#1E1E1E",

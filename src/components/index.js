@@ -6,6 +6,7 @@ import { CustomBtn } from "./customBtn/CustomBtn.js";
 import { IconComp } from "./icon-comp/IconComp.js";
 import { FilterItems } from "./filterItems/FilterItems.js";
 import { Pagination } from "./pagination/Pagination.js";
+import { DropDown } from "./dropDown/DropDown.js";
 
 export {
   AuthLayout,
@@ -15,5 +16,6 @@ export {
   CustomBtn,
   IconComp,
   FilterItems,
-  Pagination
+  Pagination,
+  DropDown
 }

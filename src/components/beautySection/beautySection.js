@@ -7,30 +7,42 @@ import { ProductCard } from "../productCard/productCard.js";
 import { beautyProducts } from "../../data/beautyProducts.js";
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 
+import { useTranslations } from "../../package/i18n/index.js";
+import { useGetLocale } from "../../package/router/router.js";
+
 InjectStyle("src/style/beautySection.css")
 
 export const BeautySection = () => {
 
-    const [activeTab, setActiveTab] = useState("همه")
+    const t = useTranslations("landing.beauty");
 
-    const tabs = ["همه", "آرایشی", "مراقبت پوست", "مراقبت مو", "بهداشت بدن", "عطر و ادکلن"]
+    const tabKeys =["all", "makeup", "skin", "hair", "body", "perfume"];
 
-    const tabButtons = tabs.map((tab) => html`
+    const [activeTab, setActiveTab] = useState("all");
+
+    const tabs = tabKeys.map((key) => t(`tabs.${key}`));
+     
+
+    const tabButtons = tabKeys.map((key , index) => html`
 
             <button 
             
             type="button" 
             
-            class="beauty-tab ${tab === activeTab ? "beauty-tab-active" : ""}"
+            class="beauty-tab ${key === activeTab ? "beauty-tab-active" : ""}"
 
-            onclick=${() => setActiveTab(tab)}
+            onclick=${() => setActiveTab(key)}
 
-            > ${tab} </button>
+            > 
+            
+            ${tabs[index]} 
+            
+            </button>
 
     `).join("")
 
 
-    const filteredProducts = activeTab === "همه"
+    const filteredProducts = activeTab === "all"
         ? beautyProducts
         : beautyProducts.filter((product) => product.category === activeTab)
 
@@ -47,13 +59,21 @@ export const BeautySection = () => {
         ? pages.map((page) => AppSliderItem({
 
             cardWidth: "100%",
-            children: `<div class="beauty-page">${page.map((product) => ProductCard(product)).join("")} </div>`
+
+            children: `<div class="beauty-page">
+            ${page.map((product) => ProductCard({
+                
+                ...product , translationKey:"beautyProducts"
+
+            })).join("")} 
+            
+            </div>`
 
         })).join("")
         : AppSliderItem({
 
             cardWidth: "100%",
-            children: `<p class="beauty-empty">محصولی در این دسته وجود ندارد</p>`
+            children: `<p class="beauty-empty">${t("empty")}</p>`
 
         })
 
@@ -64,8 +84,8 @@ export const BeautySection = () => {
 
             ${SectionTitleHeader({
 
-                label: "آرایشی و بهداشتی",
-                title: "انواع محصولات آرایشی و بهداشتی و مراقبت بدن"
+                label: t("label"),
+                title: t("title")
 
             })}
 

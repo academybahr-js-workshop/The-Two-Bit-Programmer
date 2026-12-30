@@ -4,6 +4,7 @@ import { ProductPage, RegisterPage , DetailPage } from "./pages/index.js";
 import { LandingPage } from "./pages/Landing/Landing.js";
 import { createDataBase } from "./services/store.js";
 import { applySavedTheme } from "./package/theme/theme.js";
+import { setInitialLocale } from "./package/i18n/index.js"
 
 
 // const navigation = useNavigation()
@@ -17,6 +18,8 @@ const navigation = useNavigation();
 createDataBase();
 
 applySavedTheme()
+
+setInitialLocale("fa")
 
 createBrowserRouter([
   { path: "/" , element: () => LandingPage()},

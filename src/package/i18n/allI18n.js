@@ -5,3 +5,7 @@ export const allI18n = {
     fa: fa,
     en: en
 }
+
+
+
+
