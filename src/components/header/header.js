@@ -1,5 +1,5 @@
 import { html } from "../../package/events/index.js"
-import { useNavigation} from "../../package/router/router.js"
+import { rebuildWebPages, useNavigation} from "../../package/router/router.js"
 import { menuItems } from "../../data/menu.js"
 import { Logo } from "../index.js"
 
@@ -32,7 +32,22 @@ export const Header = () => {
         `
     ) 
 
+    const token = JSON.parse(localStorage.getItem("twoBitProgrammerAccessToken"));
+    const dataBase = JSON.parse(localStorage.getItem("hyperMarketInitialdataBase"));
+    const user = dataBase?.users.find((item) => item.id == token?.userId);
 
+    const profileClick = () => {
+        if (!user) {
+            navigation("/auth/login");
+            return;
+        } else {
+            document.querySelector(".user-dropdown").classList.toggle("open");
+        }
+    }
+    const logout = () => {
+        localStorage.removeItem("twoBitProgrammerAccessToken");
+        rebuildWebPages();
+    }
 
     return html`
     
@@ -56,9 +71,23 @@ export const Header = () => {
                             ${getThemeIcon()}
                         </button>
 
-                         <button class="icon-btn  user-btn"  title="حساب کاربری" onclick=${() => {navigation("/auth/login")}}>
+                         <button class="icon-btn  user-btn"  title="حساب کاربری" onclick=${() => profileClick()}>
                             <img src="./src/assets/icons/user.svg" alt="">
                         </button>
+
+                        ${user ? html`
+                            <div class="user-dropdown">
+                                <div class="user-avatar">
+                                    <img src="./src/assets/icons/user.svg" alt="">
+                                </div>
+                                <p class="user-email">${user.emailOrNumber}</p>
+                                <button 
+                                    type="button" class="logout-btn"
+                                    onclick=${logout}
+                                >
+                                    خروج از حساب کاربری</button>
+                            </div>
+                        ` : ""}
 
                          <button class="icon-btn  cart-btn"  title="سبد خرید" onclick=${() => {navigation("/shopping-basket")}}>
                             <img src="./src/assets/icons/shopping-basket.svg" alt="">
