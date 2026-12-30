@@ -19,8 +19,6 @@ export {
   IconComp,
   FilterItems,
   Pagination,
-  detail-page
-  DropDown
-
+  DropDown,
   BasketProduct
 }
