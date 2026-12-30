@@ -65,9 +65,7 @@
                             </button>
 
                         </div>
-                         <button class="icon-btn  cart-btn"  title="سبد خرید" onclick=${() => {navigation("/shopping-basket")}}>
-                            <img src="./src/assets/icons/shopping-basket.svg" alt="">
-                        </button>
+                        
                  
                     </div>
 
