@@ -48,3 +48,19 @@ export const addToBasketApiHandler = (product) => {
     success("محصول به سبد خرید اضافه شد 🛒");
   });
 };
+
+export const removeFromBasketApiHandler = (productId) => {
+  requestMeddleware((user) => {
+    const basket = JSON.parse(localStorage.getItem("twoBitProgrammerShoppingBasket") || "[]");
+
+    const userBasket = basket.find((item) => item.userId == user.id);
+
+    if (!userBasket) return;
+
+    userBasket.products = userBasket.products.filter(
+      (item) => item.productId != productId,
+    );
+
+    localStorage.setItem("twoBitProgrammerShoppingBasket", JSON.stringify(basket));
+  });
+};

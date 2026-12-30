@@ -3,6 +3,8 @@ import { Layout } from "../../components/layout/layout.js";
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { requestMeddleware } from "../../services/api/requestMeddleware.js";
 import { categories } from "../../data/productPageCategories.js";
+import { removeFromBasketApiHandler } from "../../services/api/basket.api.js";
+import { rebuildWebPages } from "../../package/router/router.js";
 
 InjectStyle("./src/pages/shopping-basket/shoppingBasketPage.css");
 
@@ -60,7 +62,10 @@ const ShoppingBasketPage = () => {
               feature1: `دسته‌بندی : ${category?.name || "نامشخص"}`,
               feature2: `تعداد انتخابی : ${product.quantity} عدد`,
               price: product.price,
-              onDelete: () => {}
+              onDelete: () => {
+                removeFromBasketApiHandler(product.productId);
+                rebuildWebPages();
+              }
             });
 
           }).join("")}
