@@ -57,9 +57,9 @@
     display: none;
     position: absolute;
     top: 40px;
-    left: 0;
+    left: -30px;
     z-index: 200;
-    width: 220px;
+    width: 160px;
     padding: 16px;
     flex-direction: column;
     align-items: center;
@@ -369,7 +369,6 @@
     }
 
     .header-actions {
-        margin-left: 0;
         gap: 10px;
     }
 }
@@ -394,6 +393,13 @@
 
     .header-actions { gap: 8px; }
     .header-actions > .icon-btn { width: 18px; height: 18px;}
+    .user-dropdown {
+        left: -40px;
+    }
+    .user-avatar {
+        width: 45px;
+        height: 45px;
+    }
     
     .menu { gap: 16px;}
 
@@ -422,7 +428,9 @@
     .header-top-inner > .search-box > img { width: 16px;}
 
     .header-actions { gap: 6px; }
-    .header-actions > .icon-btn { width: 16px; height: 16px; }
+    .header-actions > .icon-btn { width: 18px; height: 18px; }
+        
+    .logout-btn {font-size: 10px;}
 
     .menu { gap: 12px; }
     .menu-btn { font-size: 10px; }

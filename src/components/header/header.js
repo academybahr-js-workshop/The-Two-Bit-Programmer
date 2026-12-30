@@ -5,12 +5,15 @@ import { Logo } from "../index.js"
 
 import { toggleTheme, getThemeIcon } from "../../package/theme/theme.js"
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
+import { requestMeddleware } from "../../services/api/requestMeddleware.js"
+import { toast } from "../../package/toast/toast.js"
 
 InjectStyle("src/style/header.css")
 
 export const Header = () => {
 
-    const navigation = useNavigation()
+    const navigation = useNavigation();
+    const {success} = toast();
 
     const currentPath = location.hash.includes("products") ? "/products" : "/"
 
@@ -44,8 +47,15 @@ export const Header = () => {
             document.querySelector(".user-dropdown").classList.toggle("open");
         }
     }
+    const basketClick = () => {
+        requestMeddleware(() => {
+            navigation("/shopping-basket");
+        });
+    };
     const logout = () => {
         localStorage.removeItem("twoBitProgrammerAccessToken");
+        success("با موفقیت از حساب کاربری خود خارج شدید 👋")
+        navigation("/");
         rebuildWebPages();
     }
 
@@ -89,7 +99,7 @@ export const Header = () => {
                             </div>
                         ` : ""}
 
-                         <button class="icon-btn  cart-btn"  title="سبد خرید" onclick=${() => {navigation("/shopping-basket")}}>
+                         <button class="icon-btn  cart-btn"  title="سبد خرید" onclick=${() => {basketClick()}}>
                             <img src="./src/assets/icons/shopping-basket.svg" alt="">
                         </button>
                     
