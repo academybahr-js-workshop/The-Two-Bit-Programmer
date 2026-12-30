@@ -10,6 +10,7 @@ import { cleanerProducts } from "../../data/cleanerProducts.js";
 import { cannedProducts } from "../../data/cannedProducts.js";
 import { beautyProducts } from "../../data/beautyProducts.js";
 import { useSearchParams } from "../../package/router/router.js";
+import { addToBasketApiHandler } from "../../services/api/basket.api.js";
 
 
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
@@ -77,7 +78,19 @@ export const DetailPage = ({category,id}) => {
                         </div>
 
                         <div class="add-buttons"> 
-                            <button class="sabadKharid btn">افزودن به سبد خرید</button>
+                            <button
+                                class="sabadKharid btn"
+                                onclick=${() => {
+                                    if (count === 0) return;
+
+                                    addToBasketApiHandler({
+                                        ...product,
+                                        quantity: count
+                                    });
+                                }}
+                            >
+                                افزودن به سبد خرید
+                            </button>
                             <button class="alanbekharid btn">همین الان بخرید</button>
                         </div>
                     </div>

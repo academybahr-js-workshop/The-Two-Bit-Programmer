@@ -3,10 +3,11 @@ import { html } from "../../package/events/index.js"
 import { useNavigation } from "../../package/router/router.js"
 import { scrollToTop } from "../../package/scrollTop.js"
 import { DetailPage } from "../../pages/index.js"
+import { addToBasketApiHandler } from "../../services/api/basket.api.js"
 
 InjectStyle("src/style/productCard.css")
 
-export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price , color , description , id , detailCategory}) => {
+export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price , color , description , detailCategory, id, product}) => {
 
 
     const discountRate = oldPrice ? Math.round((1 -price / oldPrice) * 100) : 0
@@ -42,7 +43,17 @@ export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price 
 
             <div class="product-card-bottom">
             
-                <button class="product-card-add-btn">
+                <button
+                    class="product-card-add-btn"
+                    onclick=${(event) => {
+                        event.stopPropagation();
+
+                        addToBasketApiHandler({
+                            ...product,
+                            oldPrice: oldPrice
+                        });
+                    }}
+                >
                     <img src="./src/assets/icons/shoppingBasketGreen.svg">
                     <span>افزودنی</span>
                 </button>

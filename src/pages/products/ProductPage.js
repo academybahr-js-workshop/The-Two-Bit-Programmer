@@ -216,7 +216,8 @@ const ProductPage = () => {
             oldPrice: oldPrice,
             description: product.description,
             id: product.id,
-            detailCategory: "all"
+            detailCategory: "all",
+            product: product
           })}
         </div>
       `)
