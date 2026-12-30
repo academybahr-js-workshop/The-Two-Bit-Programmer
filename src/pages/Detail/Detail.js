@@ -33,10 +33,10 @@ export const DetailPage = ({category,id}) => {
 
 
     if(!product){
-        return Layout(`<p>${tDetail("not Found")}</p>`)
+        return Layout(`<p>${tDetail("notFound")}</p>`)
     }
 
-    const [count , setCount] = useState(0)
+    const [count , setCount] = useState(1)
 
     const decreaseCount = () => {
         if(count <= 0) return

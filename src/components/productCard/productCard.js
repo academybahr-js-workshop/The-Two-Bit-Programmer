@@ -5,6 +5,7 @@ import { scrollToTop } from "../../package/scrollTop.js"
 import { DetailPage } from "../../pages/index.js"
 import { addToBasketApiHandler } from "../../services/api/basket.api.js"
 import { useGetLocale , useTranslations } from "../../package/i18n/index.js"
+import { products } from "../../data/product.js"
 
 InjectStyle("src/style/productCard.css")
 
@@ -55,9 +56,12 @@ export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price 
                     onclick=${(event) => {
                         event.stopPropagation();
 
+                        const fullProduct = product || products.find((item) => item.name == name);
+                        if (!fullProduct) return;
+
                         addToBasketApiHandler({
-                            ...product,
-                            oldPrice: oldPrice
+                            ...fullProduct,
+                            oldPrice
                         });
                     }}
                 >
