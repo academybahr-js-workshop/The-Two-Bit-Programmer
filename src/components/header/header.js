@@ -1,39 +1,31 @@
 import { html } from "../../package/events/index.js"
 import { rebuildWebPages, useNavigation} from "../../package/router/router.js"
 import { menuItems } from "../../data/menu.js"
-import { Logo } from "../index.js"
-
+import { Logo, DropDown } from "../index.js"
 import { toggleTheme, getThemeIcon } from "../../package/theme/theme.js"
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
 import { requestMeddleware } from "../../services/api/requestMeddleware.js"
 import { toast } from "../../package/toast/toast.js"
+import { useTranslations } from "../../package/i18n/index.js"
 
-InjectStyle("src/style/header.css")
+    InjectStyle("src/style/header.css")
 
-export const Header = () => {
+    export const Header = () => {
 
     const navigation = useNavigation();
     const {success} = toast();
 
-    const currentPath = location.hash.includes("products") ? "/products" : "/"
+        const t = useTranslations("header")
 
-    const menuListItems = menuItems.map((item) =>
-    
-        html`
+        const currentPath = location.hash.includes("products") ? "/products" : "/"
 
-            <li class="menu-item">
+        const menuListItems = menuItems.map((item) =>
 
-                <button class="menu-btn ${currentPath === item.path ? "active" : ""}" onclick=${() => navigation(item.path)}>
-                
-                    ${item.icon ? `<img src="${item.icon}" alt="">` : ""}
-                    ${item.title}
-                
-                </button>
+            html`
 
-            </li>
+                <li class="menu-item">
 
-        `
-    ) 
+                    <button class="menu-btn ${currentPath === item.path ? "active" : ""}" onclick=${() => navigation(item.path)}>
 
     const token = JSON.parse(localStorage.getItem("twoBitProgrammerAccessToken"));
     const dataBase = JSON.parse(localStorage.getItem("hyperMarketInitialdataBase"));
@@ -58,30 +50,35 @@ export const Header = () => {
         navigation("/");
         rebuildWebPages();
     }
+                        ${item.icon ? `<img src="${item.icon}" alt="">` : ""}
+                        ${item.path === "/" ? t("navigation.home") : t("navigation.products")}
 
-    return html`
-    
-        <header class="header">
+                    </button>
 
-            <div class="header-top">
+                </li>
 
-                <div class="container header-top-inner">
+            `
+        )
 
-                    ${Logo({
-                        onClick: () => {navigation("/")},
-                        text: "TwoBitProgrammer",
-                        textColor: "white",
-                        iconColor: "white"
-                    })}
+        return html`
 
+            <header class="header">
 
-                    <div class="header-actions">
+                <div class="header-top">
 
-                        <button class="icon-btn  theme-btn"  title="دارک مود"  onclick=${() => toggleTheme()}>
-                            ${getThemeIcon()}
-                        </button>
+                    <div class="container header-top-inner">
 
-                         <button class="icon-btn  user-btn"  title="حساب کاربری" onclick=${() => profileClick()}>
+                        ${Logo({
+                            onClick: () => {navigation("/")},
+                            text: "TwoBitProgrammer",
+                            textColor: "white",
+                            iconColor: "white"
+                        })}
+
+                         <button class="icon-btn theme-btn" title="${t("darkMode")}" onclick=${() => toggleTheme()}>
+                                ${getThemeIcon()}
+                            </button>
+                         <button class="icon-btn  user-btn"   title="${t("account")}" onclick=${() => profileClick()}>
                             <img src="./src/assets/icons/user.svg" alt="">
                         </button>
 
@@ -99,39 +96,32 @@ export const Header = () => {
                             </div>
                         ` : ""}
 
-                         <button class="icon-btn  cart-btn"  title="سبد خرید" onclick=${() => {basketClick()}}>
+                         <button class="icon-btn  cart-btn"  title="${t("cart")}" onclick=${() => {basketClick()}}>
                             <img src="./src/assets/icons/shopping-basket.svg" alt="">
                         </button>
                     
                     </div>
 
                 </div>
-            
-            </div>
 
-            <nav class="header-bottom">
+                <nav class="header-bottom">
 
-                <div class="container header-bottom-inner">
+                    <div class="container header-bottom-inner">
 
-                    <button class="hamburger-btn" onclick=${() => {
-                        document.querySelector(".header-bottom-inner").classList.toggle("mobile-menu-open")
-                    }}>
-                        ☰
-                    </button>
+                        <button class="hamburger-btn" onclick=${() => {
+                            document.querySelector(".header-bottom-inner").classList.toggle("mobile-menu-open")
+                        }}>
+                            ☰
+                        </button>
 
-                    <ul class="menu">${menuListItems}</ul>
+                        <ul class="menu">${menuListItems}</ul>
 
-                   <select id="selectLang"> 
-                    <option class="optionLang" value="en">English</option>
-                    <option class="optionLang" value="fa">Persian</option>
-                   </select>
-                
-                </div>
-            
-            </nav>
+                        ${DropDown()}
 
-        </header>
-    `
-    
+                    </div>
 
-}
+                </nav>
+
+            </header>
+        `
+    }

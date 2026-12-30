@@ -11,7 +11,8 @@ export const ProductSection = ({
     sliderName,
     products,
     visibleCount = 5,
-    cardWidth = 200
+    cardWidth = 200,
+    translationKey
 
 }) => {
 
@@ -28,7 +29,8 @@ export const ProductSection = ({
                 products,
                 sliderName,
                 visibleCount,
-                cardWidth
+                cardWidth,
+                translationKey
             })}
         
         </section>

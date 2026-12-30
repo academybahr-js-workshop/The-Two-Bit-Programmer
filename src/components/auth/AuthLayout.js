@@ -3,10 +3,18 @@ import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { useNavigation } from "../../package/router/router.js"
 import { toggleTheme, getThemeIcon } from "../../package/theme/theme.js";
 import { Logo } from "../index.js"
+import { useTranslations , useGetLocale } from "../../package/i18n/index.js";
 
 InjectStyle("./src/components/auth/authLayout.css")
 
 export const AuthLayout = ({formChildren, leftText="", rightText="", leftTextOnClick}) => {
+
+  const t = useTranslations("auth")
+  const locale = useGetLocale()
+
+  document.documentElement.lang = locale
+  document.documentElement.dir = locale === "fa" ? "rtl" : "ltr"
+
   const navigation = useNavigation();
 
   return (html`

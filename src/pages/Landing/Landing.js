@@ -16,30 +16,37 @@ import { BrandList } from "../../components/sectionBrandList/sectionBrandList.js
 import { ProductSection } from "../../components/productsection/productSection.js"
 import { Bigbanner } from "../../components/bigBanners/bigBanners.js"
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
+import { useTranslations } from "../../package/i18n/index.js"
 
 
 InjectStyle("src/style/discountSection.css")
 
 
 export const LandingPage = () => {
+
+    const t = useTranslations("landing")
+
+
     return Layout(`
         ${HeroSlider()}
         ${CategoryList()}
         ${DiscountSection()}
 
         ${ProductSection({
-            label:"تنقلات",
-            title:"تنقلات و خوراکی های خوشمزه",
+            label: t("snacks.label"),
+            title: t("snacks.title"),
             sliderName: "snacks",
-            products : snackProducts
+            products : snackProducts,
+            translationKey : "snacksProducts"
 
         })}
 
         ${ProductSection({
-            label:"نوشیدنی",
-            title:"انواع نوشیدنی های مختلف",
+            label: t("drinks.label"),
+            title: t("drinks.title"),
             sliderName : "drink",
-            products : drinkProducts
+            products : drinkProducts,
+            translationKey : "drinkProducts"
         })}
 
         ${DoubleBanner()}
@@ -47,24 +54,26 @@ export const LandingPage = () => {
         ${BeautyCollection()}
 
         ${ProductSection({
-            label: "شوینده",
-            title: "انواع محصولات شوینده و بهداشتی",
+            label: t("cleaners.label"),
+            title: t("cleaners.title"),
             sliderName: "cleaners",
-            products: cleanerProducts
+            products: cleanerProducts,
+            translationKey : "cleanerProducts"
         })}
 
          ${ProductSection({
-            label: "کنسرو",
-            title: "کنسرو و غذای آماده و فوری",
+            label: t("canned.label"),
+            title: t("canned.title"),
             sliderName: "canned",
-            products: cannedProducts
+            products: cannedProducts,
+            translationKey : "cannedProducts"
         })}
 
         ${BrandList()}
 
         ${Bigbanner({
             image:"./src/assets/images/banners/mahsolatPosti.png",
-            alt: "محصولات ساین اسکالپ تا ۴۰ درصد تخفیف"
+            alt: t("bannerAlt")
         })}
 
         

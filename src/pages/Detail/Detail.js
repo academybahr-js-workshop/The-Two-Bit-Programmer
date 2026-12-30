@@ -12,12 +12,19 @@ import { beautyProducts } from "../../data/beautyProducts.js";
 import { useSearchParams } from "../../package/router/router.js";
 import { addToBasketApiHandler } from "../../services/api/basket.api.js";
 
+import { useTranslations , useGetLocale } from "../../package/i18n/index.js";
 
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 InjectStyle("src/pages/Detail/detailPage.css")
 InjectStyle("src/style/productSection.css")
 
 export const DetailPage = ({category,id}) => {
+
+    const t = useTranslations("product")
+    const tPage = useTranslations("productsPage")
+    const tDetail = useTranslations("detail")
+    const tLanding = useTranslations("landing")
+    const numberLocale = useGetLocale() === "fa" ? "fa-IR" : "en-US"
 
     const searchParams = useSearchParams()
     const name = searchParams.get("name")
@@ -26,7 +33,7 @@ export const DetailPage = ({category,id}) => {
 
 
     if(!product){
-        return Layout(`<p>محصولی یافت</p>`)
+        return Layout(`<p>${tDetail("not Found")}</p>`)
     }
 
     const [count , setCount] = useState(0)
@@ -44,15 +51,15 @@ export const DetailPage = ({category,id}) => {
     }
 
 
-    const sections ={
-        1 : {label: "آرایشی", title: "محصولات آرایشی و بهداشتی", sliderName: "beauty", products: beautyProducts},
-        2 : {label: "تنقلات", title: "تنقلات و خوراکی های خوشمزه", sliderName: "snacks", products: snackProducts },
-        3 : { label: "نوشیدنی", title: "انواع نوشیدنی های مختلف", sliderName: "drink", products: drinkProducts},
-        4 : {label: "شوینده", title: "انواع محصولات شوینده و بهداشتی", sliderName: "cleaners", products: cleanerProducts},
-        5 : {label: "شوینده", title: "انواع محصولات شوینده و بهداشتی", sliderName: "cleaners", products: cleanerProducts},
+    const keys ={
+        1 : {name: "beauty" , products: beautyProducts , translationKey: "beautyProducts"},
+        2 : {name: "snacks" , products: snackProducts , translationKey: "snacksProducts"},
+        3 : {name: "drinks" , products: drinkProducts , translationKey: "drinkProducts"},
+        4 : {name: "cleaners" , products: cleanerProducts , translationKey: "cleanerProducts"},
+        5 : {name: "canned" , products: cannedProducts , translationKey: "cannedProducts"},
     }
 
-    const section = sections[ product.categoryId]
+    const section = keys[product.categoryId]
 
     return Layout(html`
 
@@ -60,20 +67,20 @@ export const DetailPage = ({category,id}) => {
                 <div class="detail-card">
 
                     <div class="detail-img">
-                        <img src="${product.image}" alt="${product.name}">
+                        <img src="${product.image}" alt="${tPage(`productNames.${product.id}`)}">
                     </div>
 
                     <div class="detail-information">
-                        <h1 class="detail-name">${product.name}</h1>
+                        <h1 class="detail-name">${tPage(`productNames.${product.id}`)}</h1>
                         <span class="detail-price">
-                        <strong>${product.price.toLocaleString("fa-IR")}</strong> 
-                        <p>تومان</p> 
+                        <strong>${product.price.toLocaleString(numberLocale)}</strong> 
+                        <p> ${t("currency")} </p> 
                         </span>
-                        <p class="detail-description">${product.description}</p>
+                        <p class="detail-description">${tPage("description")}</p>
 
                         <div class="add-count">
                             <button onclick=${increaseCount}>+</button>
-                            <div>${count.toLocaleString("fa-IR")}</div>
+                            <div>${count.toLocaleString(numberLocale)}</div>
                             <button onclick=${decreaseCount}>-</button>
                         </div>
 
@@ -89,9 +96,9 @@ export const DetailPage = ({category,id}) => {
                                     });
                                 }}
                             >
-                                افزودن به سبد خرید
+                              ${t("addToCart")}
                             </button>
-                            <button class="alanbekharid btn">همین الان بخرید</button>
+                            <button class="alanbekharid btn">${t("buyNow")}</button>
                         </div>
                     </div>
 
@@ -102,14 +109,15 @@ export const DetailPage = ({category,id}) => {
             <section class="product-section container">
 
                 ${SectionTitleHeader({
-                    label: section.label,
-                    title: section.title
+                    label: tLanding(`${section.name}.label`),
+                    title: tLanding(`${section.name}.title`)
                 })}
 
                 ${ProductCardSlider({
                     products: section.products,
-                    sliderName: section.sliderName,
+                    sliderName: section.name,
                     visibleCount: 5,
+                    translationKey: section.translationKey
                 })}
             </section>
         

@@ -2,19 +2,25 @@ import { CustomInput, FilterItems, Pagination, CustomBtn } from "../../component
 import { Layout } from "../../components/layout/layout.js";
 import { ProductCard } from "../../components/productCard/productCard.js";
 import { products } from "../../data/product.js";
+import { useSearchParams } from "../../package/router/router.js";
 import { brands } from "../../data/productPageBrand.js";
 import { categories } from "../../data/productPageCategories.js";
 import { html } from "../../package/events/index.js";
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js";
 import { scrollToTop } from "../../package/scrollTop.js";
 import { useState } from "../../package/state/index.js";
-import { useSearchParams } from "../../package/router/router.js";
 import { SearchBox } from "../../components/searchBox/searchBox.js";
 import { toast } from "../../package/toast/toast.js";
+import { useTranslations , useGetLocale } from "../../package/i18n/index.js";
+
+
 
 InjectStyle("./src/pages/products/productPage.css");
 
 const ProductPage = () => {
+
+  const t = useTranslations("productsPage")
+  const currentLocale = useGetLocale()
 
   const searchParams = useSearchParams();
   const savedCategories = searchParams.get("category") || "";
@@ -140,8 +146,8 @@ const ProductPage = () => {
       const link = window.location.href.split("?")[0] + "?" + params.toString();
       
       navigator.clipboard.writeText(link)
-        .then(() => toast().success("لینک با موفقیت کپی شد"))
-        .catch(() => toast().error("کپی لینک انجام نشد"))
+        .then(() => toast().success(t("copySuccess")))
+        .catch(() => toast().error(t("copyError")))
         
     }
 
@@ -155,7 +161,10 @@ const ProductPage = () => {
 
   const matcheSearch = (product) => {
 
-    return product.name.toLowerCase().includes(searchText.trim().toLowerCase());
+    const text = searchText.trim().toLowerCase();
+    const translated = t(`productNames.${product.id}`) || "";
+
+    return product.name.toLowerCase().includes(text) || translated.toLowerCase().includes(text);
   }
 
   const filteredProducts = products.filter((product) => {
@@ -211,10 +220,11 @@ const ProductPage = () => {
         >
           ${ProductCard({
             name: product.name,
+            title: t(`productNames.${product.id}`),
             image: product.image,
             price: product.price,
             oldPrice: oldPrice,
-            description: product.description,
+            description: t("description"),
             id: product.id,
             detailCategory: "all",
             product: product
@@ -224,9 +234,12 @@ const ProductPage = () => {
   });
 
   
-  const categoryItem = FilterItems(categories, "products-category", changeCategory, selectedCategories);
+  const translatedCategories = categories.map((item) => ({...item , name: t(`categoryNames.${item.id}`)}));
 
-  const brandItem = FilterItems(brands, "products-brand", changeBrand, selectedBrands);
+  const translateBrands = brands.map((item) => ({...item , name: t(`brandNames.${item.id}`)}));
+
+  const categoryItem = FilterItems(translatedCategories , "products-category" , changeCategory , selectedCategories);
+  const brandItem = FilterItems(translateBrands, "products-brand" , changeBrand , selectedBrands);
 
 
   return Layout(html`
@@ -241,22 +254,28 @@ const ProductPage = () => {
 
           <button class="filter-close-btn" onclick=${() => setShowFilterModal(false)}>✕</button>
 
-          ${CustomBtn({
-            text: "حذف همه فیلترها",
-            className: `btn btn-inactive clear-filter-btn ${hasFilter ? "" : "hide-btn"}`,
-            background: "transparent",
-            color: "#059669",
-            onclick: clearFilters
-          })}
+
+          ${hasFilter ? CustomBtn({
+            text: t("clearFilters"),
+            className: "btn btn-inactive clear-filter-btn",
+
+          }) : CustomBtn({
+                text : "حذف همه فیلترها",
+                className: `btn btn-active clear-filter-btn ${hasFilter ? "" : "hide-btn"}`,
+                background: "transparent",
+                color: "#059669",
+                onclick: clearFilters
+           })}
+        
 
           <div class="products-filter-box category-filter-container ${showAllCategories ? "open" : ""}">
             <div class="products-filter-title">
-              <span>دسته بندی</span>
+              <span> ${t("categories")} </span>
               ${categories.length > 5 ? html`
                 <span class="show-more" onclick=${() => {
                   setShowAllCategories(!showAllCategories);
                 }}>
-                  ${showAllCategories ? "- نمایش کمتر" : "+ نمایش بیشتر"}
+                  ${showAllCategories ? `- ${t("showLess")}` : `+ ${t("showMore")}`}
                 </span>
               ` : ""}
             </div>
@@ -268,12 +287,12 @@ const ProductPage = () => {
 
           <div class="products-filter-box brand-Filter-Container ${showAllBrands ? "open" : ""}" id="brandFilterContainer">
             <div class="products-filter-title">
-              <span>برند</span>
+              <span> ${t("brands")} </span>
               ${brands.length > 5 ? html`
                 <span class="show-more" onclick=${() => {
                   setShowAllBrands(!showAllBrands);
                 }}>
-                  ${showAllBrands ? "- نمایش کمتر" : "+ نمایش بیشتر"}
+                  ${showAllBrands ? `- ${t("showLess")}` : `+ ${t("showMore")}`}
                 </span>
               ` : ""}
             </div>
@@ -284,7 +303,7 @@ const ProductPage = () => {
           
           <div class="products-filter-box">
             <div class="products-filter-title">
-              <span>قیمت</span>
+              <span> ${t("price")} </span>
             </div>
             <div class="products-price-range">
               ${CustomInput({
@@ -297,8 +316,8 @@ const ProductPage = () => {
               })}
             </div>
             <div class="products-price-values">
-              <span>۰ تومان</span>
-              <span>${maxPrice.toLocaleString("fa-IR")} تومان</span>
+              <span> ${(0).toLocaleString(currentLocale === "fa" ?  "fa-IR" : "en-US")} ${t("currency")} </span>
+              <span> ${maxPrice.toLocaleString(currentLocale === "fa" ?  "fa-IR" : "en-US")} ${t("currency")} </span>
             </div>
             
           </div>
@@ -309,25 +328,27 @@ const ProductPage = () => {
 
           <div class="products-toolbar">
             <div class="products-toolbar-info">
-              <p>مرتب سازی بر اساس :</p>
+              <p> ${t("sortBy")} </p>
+
               <select class="products-sort" onchange=${changeSort}>
-                <option value="newest" ${sortType == "newest" ? "selected" : ""}>جدیدترین</option>
-                <option value="cheap" ${sortType == "cheap" ? "selected" : ""}>ارزان ترین</option>
-                <option value="expensive" ${sortType == "expensive" ? "selected" : ""}>گران ترین</option>
-                <option value="stock" ${sortType == "stock" ? "selected" : ""}>موجودی</option>
-                <option value="discount" ${sortType == "discount" ? "selected" : ""}>پر تخفیف ترین</option>
+                <option value="newest" ${sortType == "newest" ? "selected" : ""}> ${t("newest")} </option>
+                <option value="cheap" ${sortType == "cheap" ? "selected" : ""}> ${t("cheapest")} </option>
+                <option value="expensive" ${sortType == "expensive" ? "selected" : ""}> ${t("expensive")} </option>
+                <option value="stock" ${sortType == "stock" ? "selected" : ""}> ${t("stock")} </option>
+                <option value="discount" ${sortType == "discount" ? "selected" : ""}> ${t("mostDiscounted")} </option>
               </select>
+
             </div>
 
             <button class="filter-open-btn" onclick=${() => setShowFilterModal(true)}>
-              فیلتر
+              ${t("filter")}
             </button>
 
            
               ${SearchBox({ value:searchText, textInput: changeSearch})}
 
               ${CustomBtn({
-                text: "کپی",
+                text: t("copy"),
                 className: "btn btn-inactive copy-btn",
                 background: "transparent",
                 color: "#059669",
@@ -335,7 +356,8 @@ const ProductPage = () => {
               })}
 
             <span class="products-result-count">
-                ${filteredProducts.length} محصول
+                ${filteredProducts.length.toLocaleString(currentLocale === "fa" ? "fa-IR" : "en-US")} 
+                ${t("productsCount")}
             </span>
           </div>
 
