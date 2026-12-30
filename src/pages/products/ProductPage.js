@@ -255,18 +255,13 @@ const ProductPage = () => {
           <button class="filter-close-btn" onclick=${() => setShowFilterModal(false)}>✕</button>
 
 
-          ${hasFilter ? CustomBtn({
+          ${CustomBtn({
             text: t("clearFilters"),
-            className: "btn btn-inactive clear-filter-btn",
-
-          }) : CustomBtn({
-                text : "حذف همه فیلترها",
-                className: `btn btn-active clear-filter-btn ${hasFilter ? "" : "hide-btn"}`,
-                background: "transparent",
-                color: "#059669",
-                onclick: clearFilters
-           })}
-        
+            className: `btn btn-inactive clear-filter-btn ${hasFilter ? "" : "hide-btn"}`,
+            background: "transparent",
+            color: "#059669",
+            onclick: clearFilters
+           })}        
 
           <div class="products-filter-box category-filter-container ${showAllCategories ? "open" : ""}">
             <div class="products-filter-title">
