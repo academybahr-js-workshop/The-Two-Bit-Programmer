@@ -33,3 +33,24 @@
 .hero .slider-btn-prev {
     padding-bottom: 5px;
 }
+
+@media (max-width : 600px){
+    .hero{margin-top: 8px;}
+
+    .hero .base-slider{width: 100%;}
+
+    .hero .slider-btn { display: none; }
+
+    .hero .app-slider-container { padding-block: 0; }
+
+    .hero .app-slider-gallery { transform: none !important; }
+
+    .hero .app-slider-item:not(:first-child) { display: none; }
+
+    .hero .app-slider-item,
+    .hero .hero-img { border-radius: 16px; }
+
+    .hero .hero-img {
+        height: 170px;
+    }
+}

@@ -7,6 +7,8 @@ import { IconComp } from "./icon-comp/IconComp.js";
 import { FilterItems } from "./filterItems/FilterItems.js";
 import { Pagination } from "./pagination/Pagination.js";
 import { DropDown } from "./dropDown/DropDown.js";
+import { BasketProduct } from "./basketProduct/BasketProduct.js";
+
 
 export {
   AuthLayout,
@@ -17,5 +19,8 @@ export {
   IconComp,
   FilterItems,
   Pagination,
+  detail-page
   DropDown
+
+  BasketProduct
 }

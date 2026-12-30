@@ -17,7 +17,6 @@
 }
 
 .section-title-label{
-    font-family: "IranSans";
     color: #1E1E1E;
     font-weight:400;
     font-size:13px;
@@ -25,8 +24,6 @@
 }
 
 .section-title-text{
-    /* margin-right: 58px; */
-    font-family: "IranSans";
     font-weight: bold;
     color: #1E1E1E;
     font-size: 17px;

@@ -104,25 +104,23 @@
     margin-top: auto;
 }
 
-.btn{
-    flex: 1;
-    min-width:0;
-    padding: 16px 24px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 20px;
-    font-weight: normal;
-}
-
 .sabadKharid{
     background: transparent;
     color: rgba(74, 222, 128, 1);
     border:1px solid rgba(74, 222, 128, 1);
+    flex: 1;
+    min-width:0;
+    font-size: 20px;
+    font-weight: normal;
 }
 
 .alanbekharid{
     background: rgba(249, 115, 22, 1);
     color: #fff;
+    flex: 1;
+    min-width:0;
+    font-size: 20px;
+    font-weight: normal;
 }
 
 
@@ -163,7 +161,8 @@
         padding: 10px 12px;
     }
 
-    .btn{
+    .sabadKharid,
+    .alanbekharid{
         width: auto;
         min-width: 0;
         font-size: 16px;
@@ -215,7 +214,8 @@
         gap: 8px;
     }
 
-    .btn{
+    .sabadKharid,
+    .alanbekharid{
         font-size: 13px;
         font-weight: normal;
         border-radius: 12px;
@@ -229,7 +229,8 @@
 
         flex-direction: column; 
     }
-    .btn { 
+    .sabadKharid,
+    .alanbekharid { 
         
         flex: none; width: 100%;
      
@@ -261,7 +262,8 @@
     .add-buttons{
         flex-direction: column;
     }
-    .btn{
+    .sabadKharid,
+    .alanbekharid{
         flex: none;
         width: 100%;
     }

@@ -6,7 +6,7 @@
 
 html,
 body{
-     overflow-x: hidden;
+    overflow-x: hidden;
 }
 html {
     scroll-behavior: smooth;
@@ -30,7 +30,7 @@ html {
   font-weight: 500;
 }
 body{
-    font-family: "IranSans";
+    font-family: "IranSans" , ans-serif;
     background:#f5f5f5;
 }
 
@@ -46,6 +46,13 @@ img {
 }
 main {
     margin-top: 140px;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family: inherit;
 }
 
 
