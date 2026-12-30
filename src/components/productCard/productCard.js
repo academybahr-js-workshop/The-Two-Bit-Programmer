@@ -3,18 +3,25 @@ import { html } from "../../package/events/index.js"
 import { useNavigation } from "../../package/router/router.js"
 import { scrollToTop } from "../../package/scrollTop.js"
 import { DetailPage } from "../../pages/index.js"
+import { useGetLocale , useTranslations } from "../../package/i18n/index.js"
 
 InjectStyle("src/style/productCard.css")
 
-export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price , color , description , id , detailCategory}) => {
+export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price , color , description , id , detailCategory , translationKey , title}) => {
 
+    const t = useTranslations("product")
+    const currentLocale = useGetLocale()
+
+    const translatedName = title || (translationKey
+    ? useTranslations(`landing.${translationKey}`)(String(id)) || name
+    : name);
+
+    const numberLocale = currentLocale === "fa" ? "fa-IR" : "en-US"
 
     const discountRate = oldPrice ? Math.round((1 -price / oldPrice) * 100) : 0
 
 
     const openDetailPage = () => {
-
-        // if(!detailCategory) return
 
         const params = new URLSearchParams({name})
         
@@ -27,15 +34,15 @@ export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price 
     
         <div class="product-card" onclick=${openDetailPage}>
         
-            ${oldPrice ? `<span class="product-card-badge"> ${discountRate.toLocaleString("fa-IR")} ٪ </span>` : ""}
+            ${oldPrice ? `<span class="product-card-badge"> ${discountRate.toLocaleString(numberLocale)} ٪ </span>` : ""}
 
-            <img class="product-card-img" src="${image}" alt="${name}">
+            <img class="product-card-img" src="${image}" alt="${translatedName}">
 
             ${color ? `<span class="product-card-color" style="background: ${color};"></span>` : ""}
 
-            <span class="product-card-name">${name}</span>
+            <span class="product-card-name">${translatedName}</span>
 
-            ${weight ? `<span class="product-card-weight"> ${weight.toLocaleString("fa-IR")} ${unit} </span>` : ""}
+            ${weight ? `<span class="product-card-weight"> ${weight.toLocaleString(numberLocale)} ${currentLocale === "fa" ? "گرم" : "g"} </span>` : ""}
 
             ${description ? `<span class="product-card-description">${description}</span>` : ""}
 
@@ -44,14 +51,14 @@ export const ProductCard = ({name,image,weight, unit="گرم" , oldPrice, price 
             
                 <button class="product-card-add-btn">
                     <img src="./src/assets/icons/shoppingBasketGreen.svg">
-                    <span>افزودنی</span>
+                    <span>${t("addToCart")}</span>
                 </button>
 
                 <div class="product-card-prices">
 
-                    ${oldPrice ? `<span class="product-card-old-price"> ${oldPrice.toLocaleString("fa-IR")} تومان</span>` : ""} 
+                    ${oldPrice ? `<span class="product-card-old-price"> ${oldPrice.toLocaleString(numberLocale)} ${t("currency")}</span>` : ""} 
 
-                    <span class="product-card-price">${price.toLocaleString("fa-IR")} تومان </span>
+                    <span class="product-card-price">${price.toLocaleString(numberLocale)} ${t("currency")} </span>
                 
                 </div>
 

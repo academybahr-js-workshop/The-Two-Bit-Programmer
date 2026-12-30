@@ -2,28 +2,32 @@ import { Logo } from "../logo/Logo.js"
 
 import { footerAccessLinks, footerContacts, footerBadges, footerSocials } from "../../data/footer.js"
 import { InjectStyle } from "../../package/inject-Style/injectStyle.js"
+import { useTranslations } from "../../package/i18n/index.js"
 
 InjectStyle("src/style/footer.css")
 
 export const Footer = () => {
 
+    const t = useTranslations("footer")
+
     const accessLinks = footerAccessLinks.map((link) =>`
-        <li class="footer-link">${link.title}</li>
+        <li class="footer-link"> ${t(`accessLinks.${link.id}`)}</li>
     `).join("")
 
     const contacts = footerContacts.map((contact) => `
-        <li class="footer-contact">${contact.text}</li>
+        <li class="footer-contact">${t(`contacts.${contact.id}`)}</li>
     `).join("")
 
     const badges = footerBadges.map((badge) => `
         <div class="footer-badge">
-            <img class="footer-badge-img" src="${badge.image}" alt="${badge.name}">
+
+            <img class="footer-badge-img" src="${badge.image}" alt="${t(`badges.${badge.id}`)}">
         </div>
     `).join("")
 
     const socials = footerSocials.map((social) => `
          <button class="footer-social-btn">
-            <img src="${social.icon}" alt="${social.name}">
+            <img src="${social.icon}" alt="${t(`spcials.${social.id}`)}">
         </button>
     `).join("")
 
@@ -41,7 +45,7 @@ export const Footer = () => {
                         ${Logo({
 
                             onClick: () => {},
-                            text: "نام برند",
+                            text: t("brandName"),
                             textColor: "#059669",
 
                             iconColor: "green"
@@ -49,19 +53,19 @@ export const Footer = () => {
                         })}
 
                         <p class="footer-text">
-                            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز.
+                           ${t("description")}
                         </p>
 
                     </div>
 
                     <div class="footer-column">
 
-                        <h3 class="footer-title"> دسترسی ها</h3>
+                        <h3 class="footer-title"> ${t("accessTitle")}</h3>
                         <ul class="footer-list"> ${accessLinks} </ul>
                     </div>
 
                     <div class="footer-column">
-                        <h3 class="footer-title">تماس با ما</h3>
+                        <h3 class="footer-title"> ${t("contactTitle")}</h3>
                         <ul class="footer-list"> ${contacts} </ul>
                     </div>
 
@@ -76,9 +80,7 @@ export const Footer = () => {
                 <div class="footer-bottom-inner">
 
                     <p class="footer-copyright">
-                    
-                    تمامی حقوق متعلق به هایپر مارکت می باشد محفوظ است.
-                    
+                        ${t("copyright")}
                     </p>
 
                     <div class="footer-socials"> ${socials} </div>

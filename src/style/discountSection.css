@@ -31,13 +31,13 @@
 
 .discount .slider-btn-next {
     top: 445px;
-    left: 480px;
+    left: 530px;
     
 }
 
 .discount .slider-btn-prev {
     top: 445px;
-    right: 480px;
+    right: 530px;
 }
 
 @media (max-width: 768px) {

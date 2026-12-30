@@ -1,0 +1,41 @@
+.language-select{
+    border: 2px solid #059669;
+    border-radius: 8px;
+    outline: none;
+    padding: 6px 12px;
+    margin-left: 35px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    background: transparent;
+}
+
+.language-select option{
+    background-color: #fff;
+    color: #333;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.language-select,
+.language-select::picker(select) {
+    appearance: base-select;
+}
+
+.language-select::picker(select) {
+    border: 1px solid #059669;
+    border-radius: 8px;
+    background: #fff;
+    padding: 4px;
+}
+
+.language-select option{
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.language-select option:hover{
+    background-color:#d1fae5;
+}
