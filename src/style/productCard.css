@@ -68,11 +68,11 @@
     border-radius: 12px;
     background: rgba(236, 253, 245, 1);
     color: rgba(5, 150, 105, 1);
-    font-family: inherit;
 
     display: flex;
     align-items: center;
     gap: 6px;
+    cursor: pointer;
 }
 
 .product-card-add-btn img{

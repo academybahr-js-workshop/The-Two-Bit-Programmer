@@ -2,8 +2,11 @@ import { AuthLayout, Formik } from "../../../components/index.js"
 import { useNavigation } from "../../../package/router/router.js";
 import { registerApiHandler } from "../../../services/api/auth.api.js";
 import { toast } from "../../../package/toast/toast.js";
+import { useTranslations } from "../../../package/i18n/index.js";
 
 const RegisterPage = () => {
+
+  const t = useTranslations("auth")
 
   const navigation = useNavigation();
   const {error} = toast();
@@ -23,36 +26,36 @@ const RegisterPage = () => {
 
   const inputData = [
     {
-      label: "ایمیل یا شماره تماس",
+      label: t("emailOrNumber"),
       type: "text",
       name: "emailOrNumber",
-      placeholder: "متن",
+      placeholder: t("inputPlaceholder"),
       errorData: {
-          message: "لطفاً ایمیل یا شماره تماس را وارد کنید",
+          message: t("emailError"),
           regex: /^(?:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}|(?:\+98|0098|0)?9\d{9})$/,
       },
       leftIcon: "",
       rightIcon: ""
     },
     {
-      label: "رمز عبور",
+      label: t("password"),
       type: "password",
       name: "password",
-      placeholder: "رمز عبور",
+      placeholder: t("password"),
       errorData: {
-          message: "رمز عبور باید حداقل ۸ کاراکتر و شامل حروف بزرگ و کوچک، عدد و نماد خاص باشد.",
+          message: t("passwordError"),
           regex: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%^&*])[A-Za-z\d@#$!%^&*]{8,}$/,
       },
       leftIcon: "./src/assets/icons/lock-password.svg",
       rightIcon: ""
     },
     {
-      label: "تایید رمز عبور",
+      label: t("confirmPassword"),
       type: "password",
       name: "confirmPassword",
-      placeholder: "رمز عبور",
+      placeholder: t("password"),
       errorData: {
-          message: "رمز عبور باید حداقل ۸ کاراکتر و شامل حروف بزرگ و کوچک، عدد و نماد خاص باشد.",
+          message: t("passwordError"),
           regex: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%^&*])[A-Za-z\d@#$!%^&*]{8,}$/,
       },
       leftIcon: "./src/assets/icons/lock-password.svg",
@@ -63,12 +66,12 @@ const RegisterPage = () => {
   return(`
     <div class="register-page">
       ${AuthLayout({
-        rightText: "حساب کاربری دارید ؟",
-        leftText: "وارد شوید",
+        rightText: t("hasAccount"),
+        leftText: t("loginLink"),
         leftTextOnClick: () => {navigation("/auth/login")},
         formChildren: Formik({
           inputData: inputData,
-          buttonText: "ثبت نام",
+          buttonText: t("register"),
           className: "",
           onSubmit: (formData) => {submitHandler(formData)},
         }),

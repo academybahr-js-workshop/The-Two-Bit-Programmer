@@ -23,4 +23,12 @@ export const products = [
     {id:20 , name:"مایع ظرفشویی گلرنگ مدل پرتغالی" , description:"توضیحات" , price:246790 , discount:20 , image:"./src/assets/images/cleaner/golrang.svg" , categoryId:4 , brandId:12 , stock:15},
     {id:21 , name:"مایع ماشین لباسشویی کامفورت مدل لباس های رنگی" , description:"توضیحات" , price:324500 , discount:0 , image:"./src/assets/images/cleaner/comfort.svg" , categoryId:4 , brandId:13 , stock:2},
     {id:22 , name:"آب معدنی" , description:"توضیحات" , price:135000 , discount:0 , image:"./src/assets/images/drink/water.svg" , categoryId:3 , brandId:16 , stock:13},
+    {id:23, name:"پودر ماشین لباسشویی سافتن طلایی", description:"توضیحات", price:122880, discount:20, image:"./src/assets/images/podrMachineSoftan.svg", categoryId:4, stock:10},
+    {id:24, name:"پنیر فتا نیم چرب دوشه هراز", description:"توضیحات", price:62985, discount:35, image:"./src/assets/images/panirFata.svg", categoryId:2, stock:10},
+    {id:25, name:"سس گوجه فرنگی بهروز", description:"توضیحات", price:44100, discount:30, image:"./src/assets/images/sosBehroz.svg", categoryId:2, stock:10},
+    {id:26, name:"شیشه پاک کن لاوندر صورتی هوم لند", description:"توضیحات", price:39589, discount:39, image:"./src/assets/images/shishePakon.svg", categoryId:4, stock:10},
+    {id:27, name:"آب معدنی واتا", description:"توضیحات", price:90000, discount:0, image:"./src/assets/images/drink/water.svg", categoryId:3, stock:10},
+    {id:28, name:"مایع ظرفشویی گلرنگ مدل پرتقال تو سرخ حجم", description:"توضیحات", price:246790, discount:0, image:"./src/assets/images/cleaner/golrang.svg", categoryId:4, brandId:12, stock:10},
+    {id:29, name:"مایع ماشین لباسشویی کامفورت مدل لباس‌های رنگی", description:"توضیحات", price:324500, discount:0, image:"./src/assets/images/cleaner/comfort.svg", categoryId:4, brandId:13, stock:10},
+    {id:30, name:"کنسرو ماهی تن مکتزی", description:"توضیحات", price:97900, discount:0, image:"./src/assets/images/canned/fish.svg", categoryId:5, stock:10},
 ]

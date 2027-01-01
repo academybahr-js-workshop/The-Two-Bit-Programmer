@@ -24,16 +24,40 @@ export const AppSlider = ({
     setTimeout(() => {
         const leftBtnElem = document.querySelector(`.${leftBtnClass}`)
         const rightBtnElem = document.querySelector(`.${rightBtnClass}`)
+        
+        const gallery = document.querySelector(`[data-transition="${sliderName}"]`);
+        const container = gallery.parentElement;
+
+        const step = moveNumber + viewGap;
+
+        let maxPosition;
+
+        if (posChar == "%") {
+            maxPosition = 100 * (itemLength - 1)
+        } else {
+        const totalWidth = gallery.children.length * step - viewGap
+        maxPosition = totalWidth - container.clientWidth
+        }
+
+        
 
         rightBtnElem.addEventListener("click", () => {
-            if (position < (100 * (itemLength - 1)) || position == 0) {
-                setPosition(position + (moveNumber + viewGap))
+            if (position < maxPosition) {
+                let newPosition = position + step;
+                if (newPosition > maxPosition) {
+                    newPosition = maxPosition
+                }
+                setPosition(newPosition)
             }
         })
     
         leftBtnElem.addEventListener("click", () => {
             if (position > 0) {
-                setPosition(position - (moveNumber + viewGap))
+                let newPosition = position - step;
+                if (newPosition < 0) {
+                    newPosition = 0;
+                }
+                setPosition(newPosition)
             }
         })
     }, 100)

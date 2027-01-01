@@ -1,25 +1,27 @@
 import { AuthLayout, CustomInput, Formik } from "../../../components/index.js";
 import { useNavigation } from "../../../package/router/router.js";
 import { loginApiHandler } from "../../../services/api/auth.api.js";
+import { toast } from "../../../package/toast/toast.js";
+import { useTranslations } from "../../../package/i18n/index.js";
 
 const LoginPage = () => {
+
+  const t = useTranslations("auth")
 
   const navigation = useNavigation();
 
   const submitHandler = (formData) => {
-    console.log("formData =>", formData);
-
     loginApiHandler(formData);
   }
 
   const inputData = [
     {
-      label: "ایمیل یا شماره تماس",
+      label: t("emailOrNumber"),
       type: "text",
       name: "emailOrNumber",
-      placeholder: "متن",
+      placeholder: t("inputPlaceholder"),
       errorData: {
-          message: "لطفاً ایمیل یا شماره تماس را وارد کنید",
+          message: t("emailError"),
           regex:  /^(?:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}|(?:\+98|0098|0)?9\d{9})$/,
       },
       leftIcon: ""
@@ -28,9 +30,9 @@ const LoginPage = () => {
       label: "",
       type: "password",
       name: "password",
-      placeholder: "رمز عبور",
+      placeholder: t("password"),
       errorData: {
-          message: "رمز عبور باید حداقل ۸ کاراکتر و شامل حروف بزرگ و کوچک، عدد و نماد خاص باشد.",
+          message: t("passwordError"),
           regex: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%^&*])[A-Za-z\d@#$!%^&*]{8,}$/,
       },
       leftIcon: "./src/assets/icons/lock-password.svg"
@@ -38,13 +40,13 @@ const LoginPage = () => {
   ];
 
   return (AuthLayout({
-    rightText: "حساب کاربری ندارید ؟",
-    leftText: "ایجاد حساب",
+    rightText: t("noAccount"),
+    leftText: t("createAccount"),
     leftTextOnClick: () => {navigation("/auth/register")},
     formChildren: Formik({
       inputData: inputData,
       className: "",
-      buttonText: "ورود به حساب کاربری",
+      buttonText: t("login"),
       onSubmit: (formData) => {submitHandler(formData)}
     })
   }))
