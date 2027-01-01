@@ -20,7 +20,7 @@ export const Pagination = ({ totalPages, currentPage, onPageChange }) => {
     <div class="products-pagination">
 
       ${CustomBtn({
-        text: `<img src="./src/assets/icons/previous.svg">`,
+        text: `<img src="./src/assets/icons/next.svg">`,
         onclick: () => {
           if (currentPage > 1) {
             onPageChange(currentPage - 1);
@@ -34,7 +34,7 @@ export const Pagination = ({ totalPages, currentPage, onPageChange }) => {
       ${pageButtons}
 
       ${CustomBtn({
-        text: `<img src="./src/assets/icons/next.svg">`,
+        text: `<img src="./src/assets/icons/previous.svg">`,
         onclick: () => {
           if (currentPage < totalPages) {
             onPageChange(currentPage + 1);
